@@ -4,12 +4,17 @@ interface Props {
   title?: string;
 }
 
-const { fileId, title = "PDFドキュメント" } = Astro.props;
+const { fileId, title } = Astro.props;
+const iframeTitle = title
+  ? title.endsWith(" - Google Drive")
+    ? title
+    : `${title} - Google Drive`
+  : "PDFドキュメント - Google Drive";
 ---
 
 <iframe
   class="pdf-viewer"
-  title={title}
+  title={iframeTitle}
   loading="lazy"
   src={`https://drive.google.com/file/d/${fileId}/preview`}></iframe>
 

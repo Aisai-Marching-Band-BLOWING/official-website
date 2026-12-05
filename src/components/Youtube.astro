@@ -5,13 +5,18 @@ interface Props {
   style?: Record<string, string | number>;
 }
 
-const { id, title = "YouTube動画プレーヤー", style } = Astro.props;
+const { id, title, style } = Astro.props;
 const src = `https://www.youtube.com/embed/${id}`;
+const iframeTitle = title
+  ? title.endsWith(" - YouTube")
+    ? title
+    : `${title} - YouTube`
+  : "YouTube動画プレーヤー";
 ---
 
 <iframe
   src={src}
-  title={title}
+  title={iframeTitle}
   loading="lazy"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
   referrerpolicy="strict-origin-when-cross-origin"
