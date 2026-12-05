@@ -1,13 +1,30 @@
 ---
-const { id, style } = Astro.props;
+interface Props {
+  id: string;
+  title?: string;
+  style?: Record<string, string | number>;
+}
+
+const { id, title, style } = Astro.props;
 const src = `https://www.youtube.com/embed/${id}`;
+const iframeTitle = title
+  ? title.endsWith(" - YouTube")
+    ? title
+    : `${title} - YouTube`
+  : "YouTube動画プレーヤー";
 ---
 
 <iframe
   src={src}
-  title="YouTube video player"
-  frameborder="0"
+  title={iframeTitle}
+  loading="lazy"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
   referrerpolicy="strict-origin-when-cross-origin"
   allowfullscreen
   style={{ width: "100%", ...style }}></iframe>
+
+<style>
+  iframe {
+    border: 0;
+  }
+</style>
