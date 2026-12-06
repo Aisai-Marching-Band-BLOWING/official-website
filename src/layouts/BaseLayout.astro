@@ -19,6 +19,7 @@ const isTopPage = Astro.url.pathname === "/";
   <head>
     <Meta title={(isTopPage ? "" : `${pageTitle} - `) + siteTitle} description={description} />
     <link rel="preload" as="image" href={heroImage.src} fetchpriority="high" type="image/webp" />
+    <slot name="head" />
   </head>
   <body>
     <Nav class="nav" />
