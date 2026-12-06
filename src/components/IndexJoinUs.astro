@@ -24,10 +24,12 @@ import SectionTitle from "./SectionTitle.astro";
   .index-join-area {
     margin-top: calc(var(--ratio) * 1rem);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--ratio) * 1rem);
 
-    @media (640px <= width) {
-      grid-template-columns: repeat(auto-fill, minmax(30rem, max-content));
+    @media (960px <= width) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
     }
   }
 </style>
