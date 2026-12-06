@@ -1,7 +1,7 @@
 ---
 import { formatDateToYYYYMMDD } from "@/scripts/formatDateToYYYYMMDD";
 import { getCollection } from "astro:content";
-import IndexNewsPostlink from "./IndexNewsPostlink.astro";
+import NewsPostlink from "./NewsPostlink.astro";
 import LinkButton from "./LinkButton.astro";
 import SectionTitle from "./SectionTitle.astro";
 
@@ -22,7 +22,7 @@ const filteredPosts = allPosts
   <div class="post-area">
     {
       [...filteredPosts].map((post) => (
-        <IndexNewsPostlink
+        <NewsPostlink
           href={`news/${post.id}`}
           pubDate={formatDateToYYYYMMDD(post.data.pubDate)}
           title={post.data.title}

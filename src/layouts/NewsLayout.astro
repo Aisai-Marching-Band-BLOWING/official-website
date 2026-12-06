@@ -15,7 +15,8 @@ const years = [...new Set(allPosts.map((post: any) => post.data.year))].sort((a,
       <details id="yearDetails">
         <summary>年度別リンク</summary>
         <div class="year-link-area">
-          {years.map((year) => <LinkButton href={`/news/${year}/`}>{year}年度</LinkButton>)}
+          <LinkButton href="/news/">すべて</LinkButton>
+          {years.map((year) => <LinkButton href={`/news/?year=${year}`}>{year}年度</LinkButton>)}
         </div>
       </details>
     </aside>
@@ -71,16 +72,11 @@ const years = [...new Set(allPosts.map((post: any) => post.data.year))].sort((a,
   }
 
   .articles {
-    background-color: rgb(var(--white-rgb));
-    width: 100%;
+    inline-size: 100%;
+    min-inline-size: 0;
 
     @media (width < 640px) {
-      padding: 1rem;
       margin-top: 1.5rem;
-    }
-
-    @media (640px <= width) {
-      padding: 1.5rem;
     }
   }
 </style>

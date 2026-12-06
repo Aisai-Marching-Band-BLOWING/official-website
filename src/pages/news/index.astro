@@ -1,18 +1,60 @@
 ---
-import NewsArticle from "@/components/NewsArticle.astro";
+import NewsPostlink from "@/components/NewsPostlink.astro";
 import NewsLayout from "@/layouts/NewsLayout.astro";
-import { getCollection, render } from "astro:content";
+import { formatDateToYYYYMMDD } from "@/scripts/formatDateToYYYYMMDD";
+import { getCollection } from "astro:content";
 
-const rawPosts = await getCollection("news");
-const posts = await Promise.all(
-  rawPosts.map(async (post) => {
-    const { Content } = await render(post);
-    return { ...post, Content };
-  })
+const posts = (await getCollection("news")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
-posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 ---
 
 <NewsLayout description="Aisai Marching Band BLOWINGの最新情報をお届けします。">
-  {posts.map((post) => <NewsArticle post={post} />)}
+  <div class="post-area">
+    {
+      posts.map((post) => (
+        <NewsPostlink
+          href={`/news/${post.id}`}
+          pubDate={formatDateToYYYYMMDD(post.data.pubDate)}
+          title={post.data.title}
+          year={post.data.year}
+        />
+      ))
+    }
+  </div>
+  <p id="noPostsMessage" class="no-posts" hidden>該当するお知らせはありません。</p>
 </NewsLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const selectedYear = params.get("year");
+  const posts = document.querySelectorAll<HTMLElement>(".post-area > [data-year]");
+  const noPostsMessage = document.getElementById("noPostsMessage");
+
+  if (selectedYear !== null && selectedYear !== "") {
+    let visibleCount = 0;
+    posts.forEach((post) => {
+      const isMatch = post.dataset.year === selectedYear;
+      post.hidden = !isMatch;
+      if (isMatch) visibleCount++;
+    });
+    if (noPostsMessage) {
+      noPostsMessage.hidden = visibleCount > 0;
+    }
+  }
+</script>
+
+<style>
+  .post-area {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(17em, 1fr));
+    gap: 1rem;
+  }
+
+  .no-posts {
+    background-color: rgb(var(--white-rgb));
+    padding: 1.5rem;
+    margin-top: 0;
+  }
+</style>

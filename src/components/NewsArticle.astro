@@ -10,6 +10,18 @@ import { formatDateToYYYYMMDD } from "@/scripts/formatDateToYYYYMMDD";
 </article>
 
 <style>
+  article {
+    background-color: rgb(var(--white-rgb));
+
+    @media (width < 640px) {
+      padding: 1rem;
+    }
+
+    @media (640px <= width) {
+      padding: 1.5rem;
+    }
+  }
+
   .post-title {
     color: inherit;
     text-decoration: none;
