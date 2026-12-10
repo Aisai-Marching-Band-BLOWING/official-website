@@ -1,0 +1,338 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    /* Tier 1: Palette (Navy x Warm Gold x Off-white) */
+    --ens-navy-950: #0f1b33;
+    --ens-navy-900: #162849;
+    --ens-navy-800: #1f3763;
+    --ens-navy-700: #2b4a80;
+    --ens-navy-100: #e8eef7;
+    --ens-navy-50: #f3f6fb;
+
+    --ens-gold-600: #9a6c16;
+    --ens-gold-500: #b88422;
+    --ens-gold-400: #d4a13e;
+    --ens-gold-200: #f1dfba;
+    --ens-gold-100: #faf3e3;
+
+    --ens-paper: #faf9f5;
+    --ens-surface: #ffffff;
+    --ens-surface-muted: #f2f1ec;
+
+    --ens-ink-900: #1a2233;
+    --ens-ink-700: #3d485c;
+    --ens-ink-500: #5c677d;
+    --ens-border: #d8dce6;
+    --ens-border-strong: #bcc4d6;
+
+    /* Tier 2: Semantic */
+    --ens-bg: var(--ens-paper);
+    --ens-fg: var(--ens-ink-900);
+    --ens-fg-muted: var(--ens-ink-700);
+    --ens-accent: var(--ens-gold-500);
+    --ens-accent-text: var(--ens-gold-600);
+    --ens-link: var(--ens-navy-700);
+    --ens-focus: var(--ens-gold-500);
+
+    /* Typography & Layout */
+    --ens-font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    --ens-font-serif: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --ens-max-width: 62rem;
+    --ens-header-offset: 4.5rem;
+    --ens-radius-sm: 0.5rem;
+    --ens-radius-md: 0.875rem;
+    --ens-radius-lg: 1.25rem;
+    --ens-shadow-sm: 0 2px 8px rgb(15 27 51 / 0.06);
+    --ens-shadow-md: 0 8px 24px rgb(15 27 51 / 0.09);
+  }
+}
+
+@layer reset {
+  :where(
+    html,
+    body,
+    main,
+    header,
+    footer,
+    nav,
+    section,
+    article,
+    aside,
+    div,
+    span,
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    ul,
+    ol,
+    li,
+    dl,
+    dt,
+    dd,
+    figure,
+    figcaption,
+    table,
+    th,
+    td,
+    a,
+    button,
+    img,
+    svg,
+    iframe
+  ) {
+    &,
+    &::before,
+    &::after {
+      box-sizing: border-box;
+    }
+  }
+
+  :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--ens-bg);
+    color: var(--ens-fg);
+    font-family: var(--ens-font-sans);
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  :where(section[id]) {
+    scroll-margin-block-start: var(--ens-header-offset);
+  }
+
+  :where(h1, h2, h3) {
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: var(--ens-navy-900);
+  }
+
+  :where(a:any-link) {
+    color: var(--ens-link);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :where(a:any-link):hover {
+    color: var(--ens-navy-900);
+    text-decoration-thickness: 2px;
+  }
+
+  :where(a:any-link, button, summary, [tabindex="-1"]):focus-visible {
+    outline: 3px solid var(--ens-focus);
+    outline-offset: 3px;
+  }
+
+  :where(img, svg) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+@layer components {
+  .ens-container {
+    inline-size: 100%;
+    max-inline-size: var(--ens-max-width);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .ens-section {
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+  }
+
+  .ens-section--alt {
+    background-color: var(--ens-surface);
+    border-block: 1px solid var(--ens-border);
+  }
+
+  .ens-section--tinted {
+    background-color: var(--ens-navy-50);
+    border-block: 1px solid var(--ens-border);
+  }
+
+  .ens-section-header {
+    margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .ens-section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ens-accent-text);
+    margin-block-end: 0.4rem;
+  }
+
+  .ens-section-eyebrow::before {
+    content: "";
+    inline-size: 1.5rem;
+    block-size: 2px;
+    background-color: var(--ens-accent);
+  }
+
+  .ens-section-title {
+    font-family: var(--ens-font-serif);
+    font-size: clamp(1.5rem, 3.6vw, 2rem);
+    font-weight: 700;
+    color: var(--ens-navy-900);
+  }
+
+  .ens-section-lead {
+    margin-block-start: 0.75rem;
+    color: var(--ens-fg-muted);
+    font-size: 0.96875rem;
+  }
+
+  .ens-card {
+    background-color: var(--ens-surface);
+    border: 1px solid var(--ens-border);
+    border-radius: var(--ens-radius-md);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    box-shadow: var(--ens-shadow-sm);
+  }
+
+  .ens-card--highlight {
+    background-color: var(--ens-gold-100);
+    border-color: var(--ens-gold-200);
+  }
+
+  .ens-card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--ens-navy-900);
+    margin-block-end: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ens-list {
+    padding-inline-start: 1.35rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .ens-list li {
+    color: var(--ens-fg);
+  }
+
+  .ens-note {
+    font-size: 0.875rem;
+    color: var(--ens-ink-500);
+    margin-block-start: 0.75rem;
+  }
+
+  .ens-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--ens-radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.4;
+    border: 2px solid transparent;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .ens-button--primary {
+    background-color: var(--ens-navy-900);
+    color: #ffffff;
+  }
+
+  .ens-button--primary:hover {
+    background-color: var(--ens-navy-800);
+    color: #ffffff;
+  }
+
+  .ens-button--outline {
+    background-color: var(--ens-surface);
+    border-color: var(--ens-navy-800);
+    color: var(--ens-navy-900);
+  }
+
+  .ens-button--outline:hover {
+    background-color: var(--ens-navy-50);
+    color: var(--ens-navy-950);
+  }
+
+  .ens-button--disabled {
+    background-color: var(--ens-surface-muted);
+    border-color: var(--ens-border-strong);
+    color: var(--ens-ink-500);
+    cursor: default;
+  }
+
+  .ens-skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 100;
+    background-color: var(--ens-navy-950);
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--ens-radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (forced-colors: active) {
+    .ens-card,
+    .ens-button {
+      border: 1px solid CanvasText;
+    }
+
+    :where(a:any-link, button, summary):focus-visible {
+      outline: 3px solid Highlight;
+    }
+  }
+}
+
+@layer utilities {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+}

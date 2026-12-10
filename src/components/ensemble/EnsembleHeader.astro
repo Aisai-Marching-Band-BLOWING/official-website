@@ -1,0 +1,148 @@
+---
+import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
+---
+
+<header class="header">
+  <div class="header-inner ens-container">
+    <a class="brand" href="#top" aria-label={`${ENSEMBLE_EVENT.title} ページ先頭へ`}>
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <span class="brand-text">{ENSEMBLE_EVENT.title}</span>
+    </a>
+
+    <nav class="nav" aria-label="ページ内メニュー">
+      <ul class="nav-list">
+        {
+          ENSEMBLE_NAV_ITEMS.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background-color: rgb(22 40 73 / 0.96);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    border-block-end: 2px solid var(--ens-gold-500);
+    box-shadow: 0 2px 12px rgb(15 27 51 / 0.16);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--ens-font-serif);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    min-block-size: 36px;
+  }
+
+  .brand:hover {
+    color: var(--ens-gold-200);
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    border-radius: 999px;
+    background-color: var(--ens-gold-500);
+    color: var(--ens-navy-950);
+    font-family: var(--ens-font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    padding-inline: 0.7rem;
+    border-radius: 999px;
+    color: #e8eef7;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    background-color: rgb(255 255 255 / 0.14);
+    color: #ffffff;
+  }
+
+  @media (pointer: coarse) {
+    .nav-link {
+      min-block-size: 44px;
+    }
+  }
+
+  @media (width >= 56rem) {
+    .header-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 0.65rem;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .nav {
+      overflow-x: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      padding-inline: 0.85rem;
+    }
+  }
+</style>
