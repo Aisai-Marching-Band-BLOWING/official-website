@@ -2,28 +2,104 @@
 import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
 ---
 
-<header class="header">
+<header class="header" data-ens-header>
   <div class="header-inner ens-container">
-    <a class="brand" href="#top" aria-label={`${ENSEMBLE_EVENT.title} ページ先頭へ`}>
-      <span class="brand-mark" aria-hidden="true">♪</span>
-      <span class="brand-text">{ENSEMBLE_EVENT.title}</span>
-    </a>
+    <div class="header-bar">
+      <a class="brand" href="#top" aria-label={`${ENSEMBLE_EVENT.title} ページ先頭へ`}>
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span class="brand-text">{ENSEMBLE_EVENT.title}</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-button"
+        aria-label="メニューを開く"
+        aria-controls="ensemble-nav-menu"
+        aria-expanded="false"
+        data-ens-menu-button
+      >
+        <span class="menu-icon" aria-hidden="true">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </span>
+        <span class="menu-label" aria-hidden="true">MENU</span>
+      </button>
+    </div>
 
     <nav class="nav" aria-label="ページ内メニュー">
-      <ul class="nav-list">
-        {
-          ENSEMBLE_NAV_ITEMS.map((item) => (
-            <li>
-              <a class="nav-link" href={item.href}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <div id="ensemble-nav-menu" class="nav-panel" hidden data-ens-menu-panel>
+        <ul class="nav-list">
+          {
+            ENSEMBLE_NAV_ITEMS.map((item) => (
+              <li>
+                <a class="nav-link" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-ens-header]");
+  const button = header?.querySelector<HTMLButtonElement>("[data-ens-menu-button]");
+  const panel = header?.querySelector<HTMLElement>("[data-ens-menu-panel]");
+
+  if (header && button && panel) {
+    const desktopMedia = window.matchMedia("(width >= 56rem)");
+
+    const setMenuOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+      if (desktopMedia.matches) {
+        panel.hidden = false;
+      } else {
+        panel.hidden = !open;
+      }
+    };
+
+    // Initialize state for current viewport
+    setMenuOpen(false);
+
+    button.addEventListener("click", () => {
+      const isExpanded = button.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!isExpanded);
+    });
+
+    panel.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("a") && !desktopMedia.matches) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        button.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        !desktopMedia.matches &&
+        button.getAttribute("aria-expanded") === "true" &&
+        !header.contains(event.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    desktopMedia.addEventListener("change", () => {
+      setMenuOpen(false);
+    });
+  }
+</script>
 
 <style>
   .header {
@@ -38,10 +114,14 @@ import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
   }
 
   .header-inner {
+    padding-block: 0.45rem;
+  }
+
+  .header-bar {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-block: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .brand {
@@ -54,7 +134,7 @@ import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
     font-weight: 700;
     font-size: 0.95rem;
     line-height: 1.3;
-    min-block-size: 36px;
+    min-block-size: 44px;
   }
 
   .brand:hover {
@@ -64,8 +144,8 @@ import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
   .brand-mark {
     display: inline-grid;
     place-items: center;
-    inline-size: 1.6rem;
-    block-size: 1.6rem;
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
     border-radius: 999px;
     background-color: var(--ens-gold-500);
     color: var(--ens-navy-950);
@@ -75,34 +155,89 @@ import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
     flex-shrink: 0;
   }
 
-  .nav {
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: -0.5rem;
-    padding-inline: 0.5rem;
+  .menu-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-inline-size: 46px;
+    min-block-size: 46px;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid rgb(241 223 186 / 0.4);
+    border-radius: var(--ens-radius-sm);
+    background-color: rgb(255 255 255 / 0.08);
+    color: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
   }
 
-  .nav::-webkit-scrollbar {
+  .menu-button:hover {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+
+  .menu-icon {
+    display: grid;
+    gap: 4px;
+    inline-size: 20px;
+  }
+
+  .menu-line {
+    display: block;
+    inline-size: 100%;
+    block-size: 2px;
+    background-color: currentColor;
+    border-radius: 1px;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-line:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-button[aria-expanded="true"] .menu-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .menu-label {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .nav-panel[hidden] {
     display: none;
+  }
+
+  .nav-panel {
+    margin-block-start: 0.5rem;
+    padding-block: 0.5rem;
+    border-block-start: 1px solid rgb(241 223 186 / 0.25);
   }
 
   .nav-list {
     list-style: none;
-    display: flex;
-    align-items: center;
+    display: grid;
     gap: 0.25rem;
-    white-space: nowrap;
   }
 
   .nav-link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-block-size: 40px;
-    padding-inline: 0.7rem;
-    border-radius: 999px;
+    min-block-size: 48px;
+    padding-inline: 0.85rem;
+    border-radius: var(--ens-radius-sm);
     color: #e8eef7;
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: 0.95rem;
     font-weight: 500;
     transition:
       background-color 0.2s ease,
@@ -114,19 +249,13 @@ import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
     color: #ffffff;
   }
 
-  @media (pointer: coarse) {
-    .nav-link {
-      min-block-size: 44px;
-    }
-  }
-
   @media (width >= 56rem) {
     .header-inner {
-      flex-direction: row;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
-      padding-block: 0.65rem;
+      padding-block: 0.6rem;
     }
 
     .brand {
@@ -134,15 +263,30 @@ import { ENSEMBLE_EVENT, ENSEMBLE_NAV_ITEMS } from "@/data/ensemble";
       flex-shrink: 0;
     }
 
-    .nav {
-      overflow-x: visible;
-      margin-inline: 0;
-      padding-inline: 0;
+    .menu-button {
+      display: none;
+    }
+
+    .nav-panel,
+    .nav-panel[hidden] {
+      display: block;
+      margin-block-start: 0;
+      padding-block: 0;
+      border-block-start: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
     }
 
     .nav-link {
-      font-size: 0.875rem;
+      min-block-size: 40px;
       padding-inline: 0.85rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
     }
   }
 </style>

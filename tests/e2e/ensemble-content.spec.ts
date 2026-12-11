@@ -70,6 +70,9 @@ const FORBIDDEN_INSURANCE_DETAILS = [
   "通院日額",
 ] as const;
 
+const APPLICATION_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScc5DZfvX0UcvMtmfYLrFmaySOnVI44SDkkb5RHm6UPjmRgUw/viewform";
+
 test.describe("2026アマ・アンサンブルコンテスト 特設ページ コンテンツ・ポリシー検証", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/ensemble/");
@@ -117,7 +120,9 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     expect(styleCheck.bodyBackground).not.toMatch(blowingBrandPattern);
   });
 
-  test("ヒーローセクションに主要開催情報とPhase 1受付ステータスが表示される", async ({ page }) => {
+  test("ヒーローセクションに主要開催情報と受付中ステータス・申込フォームリンクが表示される", async ({
+    page,
+  }) => {
     const hero = page.locator("#top");
 
     await expect(hero.getByText("2027年2月23日（火・祝）")).toBeVisible();
@@ -128,17 +133,31 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     await expect(hero.getByText("愛西マーチングバンド BLOWING Jr.")).toBeVisible();
     await expect(hero.getByText(/2026アマ・アンサンブルコンテスト実行委員会/)).toBeVisible();
 
-    await expect(hero.getByText("参加申込 受付開始前", { exact: true })).toBeVisible();
+    await expect(hero.getByText("参加申込 受付中", { exact: true })).toBeVisible();
     await expect(
       hero.getByText("2026年12月16日（水）〜 2027年1月15日（金）", { exact: true }),
     ).toBeVisible();
+
+    const heroApplyLink = hero.getByRole("link", { name: /参加申込フォームへ/ });
+    await expect(heroApplyLink).toBeVisible();
+    await expect(heroApplyLink).toHaveAttribute("href", APPLICATION_FORM_URL);
+    await expect(heroApplyLink).toHaveAttribute("target", "_blank");
+    const heroRel = (await heroApplyLink.getAttribute("rel")) ?? "";
+    expect(heroRel.split(/\s+/)).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
   });
 
-  test("開催概要に自主参加方針と学校・顧問への非依頼事項が明記され、顧問個人姓が表示されない", async ({
+  test("開催概要に自主参加方針・佐織公民館マップリンクが明記され、顧問個人姓と和暦（令和）が表示されない", async ({
     page,
   }) => {
     const overview = page.locator("#overview");
     await expect(overview.getByRole("heading", { level: 2, name: "開催概要" })).toBeVisible();
+
+    const mapLink = overview.getByRole("link", {
+      name: "Googleマップで会場を見る（外部サイト）",
+    });
+    await expect(mapLink).toBeVisible();
+    const mapHref = (await mapLink.getAttribute("href")) ?? "";
+    expect(decodeURIComponent(mapHref)).toContain("佐織公民館");
 
     const policyAside = overview.getByRole("complementary");
     await expect(policyAside).toBeVisible();
@@ -150,9 +169,10 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       policyAside.getByText("申込みの取りまとめ・集金・引率等は求めません"),
     ).toBeVisible();
 
-    // プライバシーポリシー準拠: 顧問個人の姓がページ本文のどこにも表示されないこと
+    // プライバシーポリシー準拠: 顧問個人の姓が表示されないこと、および和暦（令和）を使わず西暦表記に統一すること
     const bodyText = await page.evaluate(() => document.body.innerText);
     expect(bodyText).not.toContain("杉浦");
+    expect(bodyText).not.toContain("令和");
     await expect(page.getByText("杉浦")).toHaveCount(0);
   });
 
@@ -223,7 +243,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     }
   });
 
-  test("参加申込フロー4ステップ・事前準備7項目・Phase 1無効化CTAが表示される", async ({
+  test("参加申込フロー4ステップ・事前準備7項目・参加申込フォームリンクが表示される", async ({
     page,
   }) => {
     const entrySection = page.locator("#entry");
@@ -231,11 +251,12 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       entrySection.getByRole("heading", { level: 2, name: "参加申込の流れ" }),
     ).toBeVisible();
 
-    // Phase 1 申込ボタンは無効化されており、12月16日公開予定を示すこと
-    const applyButton = entrySection.getByRole("button", { name: /12月16日/ });
-    await expect(applyButton).toBeVisible();
-    await expect(applyButton).toBeDisabled();
-    await expect(applyButton).toHaveText(/申込フォームは12月16日（水）公開予定/);
+    const applyLink = entrySection.getByRole("link", { name: /参加申込フォームを開く/ });
+    await expect(applyLink).toBeVisible();
+    await expect(applyLink).toHaveAttribute("href", APPLICATION_FORM_URL);
+    await expect(applyLink).toHaveAttribute("target", "_blank");
+    const applyRel = (await applyLink.getAttribute("rel")) ?? "";
+    expect(applyRel.split(/\s+/)).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
 
     // 4ステップの表示確認
     const stepCards = entrySection.locator("ol.steps-list > li");
@@ -332,7 +353,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     }
   });
 
-  test("お問い合わせ窓口に専用GmailエイリアスとBLOWING問い合わせフォームリンクが表示される", async ({
+  test("お問い合わせ窓口はGoogleフォームが主導線となり、メールは送信不可時の代替窓口として案内される", async ({
     page,
   }) => {
     const contactSection = page.locator("#contact");
@@ -340,16 +361,32 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       contactSection.getByRole("heading", { level: 2, name: "お問い合わせ・変更連絡窓口" }),
     ).toBeVisible();
 
+    const primaryCard = contactSection.locator(".contact-primary");
     await expect(
-      contactSection.getByText("aisai.marchingband+ensemble[at]gmail.com", { exact: true }),
+      primaryCard.getByRole("heading", { level: 3, name: "お問い合わせフォーム（Googleフォーム）" }),
     ).toBeVisible();
-
-    const formLink = contactSection.getByRole("link", { name: /お問い合わせフォームを開く/ });
+    const formLink = primaryCard.getByRole("link", { name: /お問い合わせフォームを開く/ });
     await expect(formLink).toBeVisible();
     await expect(formLink).toHaveAttribute("href", "https://forms.gle/5KWd8cXxM4kSm56p9");
     await expect(formLink).toHaveAttribute("target", "_blank");
 
     const rel = await formLink.getAttribute("rel");
     expect(rel?.split(/\s+/)).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
+
+    const fallbackCard = contactSection.locator(".contact-fallback");
+    await expect(
+      fallbackCard.getByRole("heading", { level: 3, name: /フォームからどうしても送信できない場合/ }),
+    ).toBeVisible();
+    await expect(
+      fallbackCard.getByText("aisai.marchingband+ensemble[at]gmail.com", { exact: true }),
+    ).toBeVisible();
+
+    const [primaryBox, fallbackBox] = await Promise.all([
+      primaryCard.boundingBox(),
+      fallbackCard.boundingBox(),
+    ]);
+    expect(primaryBox).not.toBeNull();
+    expect(fallbackBox).not.toBeNull();
+    expect(primaryBox!.y).toBeLessThan(fallbackBox!.y);
   });
 });

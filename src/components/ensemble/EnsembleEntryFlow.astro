@@ -18,13 +18,18 @@ import { ENSEMBLE_ENTRY_STEPS, ENSEMBLE_EVENT, ENSEMBLE_PREPARE_ITEMS } from "@/
           <p class="period-label">申込期間</p>
           <p class="period-value">{ENSEMBLE_EVENT.applicationPeriod}</p>
           <p class="ens-note">
-            ※申込フォームは {ENSEMBLE_EVENT.applicationStartDateLabel} より本ページにて公開予定です。
+            ※代表保護者による申込後、登録されたメールアドレス宛に「保護者同意フォーム」のご案内が届きます。
           </p>
         </div>
         <div class="entry-cta-action">
-          <button type="button" class="ens-button ens-button--disabled" disabled>
-            申込フォームは12月16日（水）公開予定
-          </button>
+          <a
+            href={ENSEMBLE_EVENT.applicationFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ens-button ens-button--primary"
+          >
+            参加申込フォームを開く（外部サイト）
+          </a>
         </div>
       </div>
 

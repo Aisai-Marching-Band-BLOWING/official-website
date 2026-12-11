@@ -33,16 +33,16 @@ export const ENSEMBLE_EVENT = {
   metaDescription:
     "2027年2月23日（火・祝）開催「2026アマ・アンサンブルコンテスト」（主催：愛西マーチングバンド BLOWING Jr.）の特設ページです。開催要項、演奏規定、共有打楽器、参加申込方法をご案内しています。",
   date: "2027年2月23日（火・祝）",
-  dateJapaneseEra: "令和9年2月23日（火・祝）",
   time: "13:30〜16:30（予定）",
   receptionTime: "受付 13:00〜",
   venueName: "あいさい笑鵬会館（旧佐織公民館）",
   venueAccess: "名鉄津島線「藤浪駅」より徒歩約10分",
-  venueMapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("あいさい笑鵬会館")}`,
+  venueMapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("佐織公民館 愛知県愛西市")}`,
   organizer: "愛西マーチングバンド BLOWING Jr.",
   committee: "2026アマ・アンサンブルコンテスト実行委員会",
   applicationPeriod: "2026年12月16日（水）〜 2027年1月15日（金）",
-  applicationStartDateLabel: "2026年12月16日（水）",
+  applicationFormUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLScc5DZfvX0UcvMtmfYLrFmaySOnVI44SDkkb5RHm6UPjmRgUw/viewform",
   feePerPerson: "1人 1,000円（傷害保険料を含む）",
   percussionFee: "利用する1団体につき 1,000円",
   contactEmailDisplay: "aisai.marchingband+ensemble[at]gmail.com",
@@ -97,7 +97,7 @@ export const ENSEMBLE_ENTRY_STEPS: readonly EnsembleStep[] = [
     number: "01",
     title: "代表保護者が申込フォームを送信",
     description:
-      "チームの代表保護者1名が、本ページ掲載の申込フォーム（12月16日公開予定）に必要事項を入力して送信します。",
+      "チームの代表保護者1名が、本ページ掲載の「参加申込フォーム」に必要事項を入力して送信します。",
   },
   {
     number: "02",

@@ -46,6 +46,22 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
     const firstMainSection = page.locator("main > section").first();
     await expect(firstMainSection).toHaveClass(/ensemble-banner-section/);
 
+    const bannerSectionStyles = await firstMainSection.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        borderTopColor: s.borderTopColor,
+        borderTopWidth: s.borderTopWidth,
+        borderBottomColor: s.borderBottomColor,
+        borderBottomWidth: s.borderBottomWidth,
+        backgroundImage: s.backgroundImage,
+      };
+    });
+    expect(bannerSectionStyles.borderTopColor).toBe("rgb(184, 132, 34)");
+    expect(bannerSectionStyles.borderBottomColor).toBe("rgb(184, 132, 34)");
+    expect(bannerSectionStyles.borderTopWidth).toBe("4px");
+    expect(bannerSectionStyles.borderBottomWidth).toBe("4px");
+    expect(bannerSectionStyles.backgroundImage).toContain("linear-gradient");
+
     const bannerLink = firstMainSection.locator("a.ensemble-banner");
     await expect(bannerLink).toBeVisible();
     await expect(bannerLink).toHaveAttribute("href", "/ensemble/");

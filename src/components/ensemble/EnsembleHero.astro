@@ -37,14 +37,21 @@ import { ENSEMBLE_EVENT } from "@/data/ensemble";
 
     <div class="hero-status">
       <div class="status-meta">
-        <span class="status-badge">参加申込 受付開始前</span>
+        <span class="status-badge">参加申込 受付中</span>
         <p class="status-period">
           申込期間：<strong>{ENSEMBLE_EVENT.applicationPeriod}</strong>
         </p>
       </div>
       <div class="hero-actions">
-        <a href="#entry" class="hero-cta hero-cta--primary">申込方法・事前準備を見る</a>
-        <a href="#guidelines" class="hero-cta hero-cta--ghost">演奏規定・共有打楽器を見る</a>
+        <a
+          href={ENSEMBLE_EVENT.applicationFormUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-cta hero-cta--primary"
+        >
+          参加申込フォームへ（外部サイト）
+        </a>
+        <a href="#entry" class="hero-cta hero-cta--ghost">申込方法・事前準備を見る</a>
       </div>
     </div>
   </div>

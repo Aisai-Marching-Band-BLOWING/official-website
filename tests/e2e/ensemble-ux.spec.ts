@@ -133,9 +133,15 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     });
     const footerNav = page.getByRole("navigation", { name: "関連リンク" });
     await expect(headerNav).toHaveCount(1);
-    await expect(headerNav).toBeVisible();
     await expect(footerNav).toHaveCount(1);
     await expect(footerNav).toBeVisible();
+
+    const isDesktop = (page.viewportSize()?.width ?? 1280) >= 896;
+    if (isDesktop) {
+      await expect(headerNav).toBeVisible();
+    } else {
+      await expect(page.locator("[data-ens-menu-button]")).toBeVisible();
+    }
 
     const h1 = page.locator("h1");
     await expect(h1).toHaveCount(1);
@@ -193,23 +199,55 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     await expect(page.locator("#main-content")).toBeFocused();
   });
 
-  test("sticky header and in-page anchor links scroll target sections into view cleanly", async ({
+  test("sticky header (desktop inline & mobile hamburger) and in-page anchor links work cleanly", async ({
     page,
   }) => {
     await page.goto("/ensemble/");
 
     const header = page.locator("header");
+    const menuButton = page.locator("[data-ens-menu-button]");
+    const menuPanel = page.locator("#ensemble-nav-menu");
     const headerNav = page.getByRole("navigation", {
       name: "ページ内メニュー",
     });
+    const isDesktop = (page.viewportSize()?.width ?? 1280) >= 896;
+
+    if (isDesktop) {
+      await expect(menuButton).toBeHidden();
+      await expect(menuPanel).toBeVisible();
+    } else {
+      await expect(menuButton).toBeVisible();
+      await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+      await expect(menuPanel).toBeHidden();
+
+      // Escape closes an opened mobile menu and restores focus to button
+      await menuButton.click();
+      await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+      await expect(menuPanel).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+      await expect(menuPanel).toBeHidden();
+      await expect(menuButton).toBeFocused();
+    }
 
     for (const item of HEADER_NAV_ITEMS) {
+      if (!isDesktop) {
+        await menuButton.click();
+        await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+        await expect(menuPanel).toBeVisible();
+      }
+
       const navLink = headerNav.getByRole("link", {
         name: item.label,
         exact: true,
       });
       await expect(navLink).toHaveAttribute("href", item.href);
       await navLink.click();
+
+      if (!isDesktop) {
+        await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+        await expect(menuPanel).toBeHidden();
+      }
 
       await expect(page).toHaveURL(new RegExp(`${item.href}$`));
       await waitForSectionVisibleBelowHeader(page, item.href);
@@ -221,8 +259,19 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     }
   });
 
-  test("hero CTA links jump to #entry and #guidelines", async ({ page }) => {
+  test("hero CTA links include application form and #entry anchor jump", async ({
+    page,
+  }) => {
     await page.goto("/ensemble/");
+
+    const applyCta = page.getByRole("link", {
+      name: /参加申込フォームへ/,
+    });
+    await expect(applyCta).toHaveAttribute(
+      "href",
+      "https://docs.google.com/forms/d/e/1FAIpQLScc5DZfvX0UcvMtmfYLrFmaySOnVI44SDkkb5RHm6UPjmRgUw/viewform",
+    );
+    await expect(applyCta).toHaveAttribute("target", "_blank");
 
     const entryCta = page.getByRole("link", {
       name: "申込方法・事前準備を見る",
@@ -231,16 +280,6 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     await entryCta.click();
     await expect(page).toHaveURL(/#entry$/);
     await waitForSectionVisibleBelowHeader(page, "#entry");
-
-    await page.goto("/ensemble/");
-
-    const guidelinesCta = page.getByRole("link", {
-      name: "演奏規定・共有打楽器を見る",
-    });
-    await expect(guidelinesCta).toHaveAttribute("href", "#guidelines");
-    await guidelinesCta.click();
-    await expect(page).toHaveURL(/#guidelines$/);
-    await waitForSectionVisibleBelowHeader(page, "#guidelines");
   });
 
   test("header nav links and primary/hero buttons meet touch target minimum heights", async ({
@@ -248,10 +287,20 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   }) => {
     await page.goto("/ensemble/");
 
+    const isDesktop = (page.viewportSize()?.width ?? 1280) >= 896;
     const isCoarsePointer = await page.evaluate(
       () => window.matchMedia("(pointer: coarse)").matches,
     );
-    const minNavHeight = isCoarsePointer ? 44 : 40;
+    const minNavHeight = isDesktop ? (isCoarsePointer ? 44 : 40) : 44;
+
+    if (!isDesktop) {
+      const menuButton = page.locator("[data-ens-menu-button]");
+      const btnBox = await menuButton.boundingBox();
+      expect(btnBox).not.toBeNull();
+      expect(btnBox!.width).toBeGreaterThanOrEqual(44);
+      expect(btnBox!.height).toBeGreaterThanOrEqual(44);
+      await menuButton.click();
+    }
 
     const headerNavLinks = page
       .getByRole("navigation", { name: "ページ内メニュー" })
@@ -269,23 +318,27 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
       ).toBeGreaterThanOrEqual(minNavHeight);
     }
 
+    if (!isDesktop) {
+      await page.locator("[data-ens-menu-button]").click();
+    }
+
+    const heroApplyCta = page.getByRole("link", {
+      name: /参加申込フォームへ/,
+    });
     const heroEntryCta = page.getByRole("link", {
       name: "申込方法・事前準備を見る",
     });
-    const heroGuidelinesCta = page.getByRole("link", {
-      name: "演奏規定・共有打楽器を見る",
-    });
-    const entryDisabledButton = page.getByRole("button", {
-      name: /申込フォームは12月16日/,
+    const entryApplyButton = page.getByRole("link", {
+      name: /参加申込フォームを開く/,
     });
     const contactFormButton = page.getByRole("link", {
       name: "お問い合わせフォームを開く（外部サイト）",
     });
 
     for (const control of [
+      heroApplyCta,
       heroEntryCta,
-      heroGuidelinesCta,
-      entryDisabledButton,
+      entryApplyButton,
       contactFormButton,
     ]) {
       const box = await control.boundingBox();

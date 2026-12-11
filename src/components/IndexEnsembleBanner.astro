@@ -18,41 +18,35 @@ import { ENSEMBLE_EVENT } from "@/data/ensemble";
 
 <style>
   .ensemble-banner-section {
-    background-color: var(--color-white);
-    padding-block: 2rem;
+    background: linear-gradient(135deg, #0f1b33 0%, #162849 60%, #1f3763 100%);
+    border-block: 4px solid #b88422;
+    color: #ffffff;
   }
 
   .ensemble-banner {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    padding: clamp(1.25rem, 3.5vw, 2rem);
-    border-radius: 0.75rem;
-    background: linear-gradient(135deg, #0f1b33 0%, #162849 60%, #1f3763 100%);
-    border: 2px solid #b88422;
-    color: #ffffff;
+    color: inherit;
     text-decoration: none;
-    box-shadow: 0 6px 20px rgb(15 27 51 / 0.14);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+    transition: opacity 0.2s ease;
   }
 
   .ensemble-banner:hover,
   .ensemble-banner:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgb(15 27 51 / 0.22);
     text-decoration: none;
+    opacity: 0.94;
   }
 
   .ensemble-banner:focus-visible {
     outline: 3px solid #d4a13e;
-    outline-offset: 3px;
+    outline-offset: 6px;
+    border-radius: 0.25rem;
   }
 
   .banner-body {
     display: grid;
-    gap: 0.4rem;
+    gap: 0.45rem;
   }
 
   .banner-eyebrow {
@@ -70,14 +64,14 @@ import { ENSEMBLE_EVENT } from "@/data/ensemble";
 
   .banner-title {
     margin: 0;
-    font-size: clamp(1.25rem, 3.4vw, 1.65rem);
+    font-size: clamp(1.3rem, 3.4vw, 1.75rem);
     line-height: 1.35;
     color: #ffffff;
   }
 
   .banner-meta {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     line-height: 1.65;
     color: #e4ecf8;
   }
@@ -88,13 +82,18 @@ import { ENSEMBLE_EVENT } from "@/data/ensemble";
     justify-content: center;
     align-self: flex-start;
     min-block-size: 44px;
-    padding: 0.6rem 1.25rem;
+    padding: 0.65rem 1.35rem;
     border-radius: 0.4rem;
     background-color: #ffffff;
     color: #162849;
     font-weight: 700;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     white-space: nowrap;
+  }
+
+  .ensemble-banner:hover .banner-cta,
+  .ensemble-banner:focus-visible .banner-cta {
+    background-color: #f1dfba;
   }
 
   @media (640px <= width) {
