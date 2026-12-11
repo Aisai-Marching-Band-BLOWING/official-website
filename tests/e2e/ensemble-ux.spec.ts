@@ -271,7 +271,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     });
     await expect(applyCta).toHaveAttribute(
       "href",
-      "https://docs.google.com/forms/d/e/1FAIpQLScc5DZfvX0UcvMtmfYLrFmaySOnVI44SDkkb5RHm6UPjmRgUw/viewform",
+      "https://forms.gle/8mpR4MTjGrceGADX6",
     );
     await expect(applyCta).toHaveAttribute("target", "_blank");
 
@@ -325,16 +325,19 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     }
 
     const heroApplyCta = page.getByRole("link", {
-      name: /参加申込フォームへ/,
+      name: "参加申込フォームへ",
+      exact: true,
     });
     const heroEntryCta = page.getByRole("link", {
       name: "申込方法・事前準備を見る",
     });
     const entryApplyButton = page.getByRole("link", {
-      name: /参加申込フォームを開く/,
+      name: "参加申込フォームを開く",
+      exact: true,
     });
     const contactFormButton = page.getByRole("link", {
-      name: "お問い合わせフォームを開く（外部サイト）",
+      name: "お問い合わせフォームを開く",
+      exact: true,
     });
 
     for (const control of [
@@ -355,11 +358,12 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     await page.goto(EVENT_PAGE_PATH);
 
     const mapLink = page.getByRole("link", {
-      name: "Googleマップで会場を見る（外部サイト）",
+      name: "Googleマップで会場を見る",
+      exact: true,
     });
     await expect(mapLink).toHaveAttribute(
       "href",
-      /^https:\/\/www\.google\.com\/maps\//,
+      "https://maps.app.goo.gl/34jm2DuPfFNDGHBz6",
     );
     await expect(mapLink).toHaveAttribute("target", "_blank");
     const mapRel = (await mapLink.getAttribute("rel")) ?? "";
@@ -368,7 +372,8 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     );
 
     const contactFormLink = page.getByRole("link", {
-      name: "お問い合わせフォームを開く（外部サイト）",
+      name: "お問い合わせフォームを開く",
+      exact: true,
     });
     await expect(contactFormLink).toHaveAttribute(
       "href",

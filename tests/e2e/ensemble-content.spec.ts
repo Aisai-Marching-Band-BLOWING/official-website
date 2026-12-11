@@ -76,8 +76,8 @@ const FORBIDDEN_INSURANCE_DETAILS = [
   "通院日額",
 ] as const;
 
-const APPLICATION_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLScc5DZfvX0UcvMtmfYLrFmaySOnVI44SDkkb5RHm6UPjmRgUw/viewform";
+const APPLICATION_FORM_URL = "https://forms.gle/8mpR4MTjGrceGADX6";
+const VENUE_MAP_URL = "https://maps.app.goo.gl/34jm2DuPfFNDGHBz6";
 
 test.describe("2026アマ・アンサンブルコンテスト 特設ページ コンテンツ・ポリシー検証", () => {
   test.beforeEach(async ({ page }) => {
@@ -144,7 +144,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       hero.getByText("2026年12月16日（水）〜 2027年1月15日（金）", { exact: true }),
     ).toBeVisible();
 
-    const heroApplyLink = hero.getByRole("link", { name: /参加申込フォームへ/ });
+    const heroApplyLink = hero.getByRole("link", { name: "参加申込フォームへ", exact: true });
     await expect(heroApplyLink).toBeVisible();
     await expect(heroApplyLink).toHaveAttribute("href", APPLICATION_FORM_URL);
     await expect(heroApplyLink).toHaveAttribute("target", "_blank");
@@ -159,11 +159,11 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     await expect(overview.getByRole("heading", { level: 2, name: "開催概要" })).toBeVisible();
 
     const mapLink = overview.getByRole("link", {
-      name: "Googleマップで会場を見る（外部サイト）",
+      name: "Googleマップで会場を見る",
+      exact: true,
     });
     await expect(mapLink).toBeVisible();
-    const mapHref = (await mapLink.getAttribute("href")) ?? "";
-    expect(decodeURIComponent(mapHref)).toContain("佐織公民館");
+    await expect(mapLink).toHaveAttribute("href", VENUE_MAP_URL);
 
     const policyAside = overview.getByRole("complementary");
     await expect(policyAside).toBeVisible();
@@ -175,10 +175,11 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       policyAside.getByText("申込みの取りまとめ・集金・引率等は求めません"),
     ).toBeVisible();
 
-    // プライバシーポリシー準拠: 顧問個人の姓が表示されないこと、および和暦（令和）を使わず西暦表記に統一すること
+    // プライバシーポリシー準拠: 顧問個人の姓が表示されないこと、和暦（令和）を使わないこと、（外部サイト）表記を付けないこと
     const bodyText = await page.evaluate(() => document.body.innerText);
     expect(bodyText).not.toContain("杉浦");
     expect(bodyText).not.toContain("令和");
+    expect(bodyText).not.toContain("（外部サイト）");
     await expect(page.getByText("杉浦")).toHaveCount(0);
   });
 
@@ -257,7 +258,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       entrySection.getByRole("heading", { level: 2, name: "参加申込の流れ" }),
     ).toBeVisible();
 
-    const applyLink = entrySection.getByRole("link", { name: /参加申込フォームを開く/ });
+    const applyLink = entrySection.getByRole("link", { name: "参加申込フォームを開く", exact: true });
     await expect(applyLink).toBeVisible();
     await expect(applyLink).toHaveAttribute("href", APPLICATION_FORM_URL);
     await expect(applyLink).toHaveAttribute("target", "_blank");
@@ -388,7 +389,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     await expect(
       primaryCard.getByRole("heading", { level: 3, name: "お問い合わせフォーム（Googleフォーム）" }),
     ).toBeVisible();
-    const formLink = primaryCard.getByRole("link", { name: /お問い合わせフォームを開く/ });
+    const formLink = primaryCard.getByRole("link", { name: "お問い合わせフォームを開く", exact: true });
     await expect(formLink).toBeVisible();
     await expect(formLink).toHaveAttribute("href", "https://forms.gle/5KWd8cXxM4kSm56p9");
     await expect(formLink).toHaveAttribute("target", "_blank");

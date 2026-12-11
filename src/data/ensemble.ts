@@ -38,7 +38,7 @@ export const ENSEMBLE_EVENT = {
   receptionTime: "受付 13:00〜",
   venueName: "あいさい笑鵬会館（旧佐織公民館）",
   venueAccess: "名鉄津島線「藤浪駅」より徒歩約10分",
-  venueMapUrl: `hhttps://maps.app.goo.gl/34jm2DuPfFNDGHBz6`,
+  venueMapUrl: "https://maps.app.goo.gl/34jm2DuPfFNDGHBz6",
   organizer: "愛西マーチングバンド BLOWING Jr.",
   committee: "2026アマ・アンサンブルコンテスト実行委員会",
   applicationPeriod: "2026年12月16日（水）〜 2027年1月15日（金）",
