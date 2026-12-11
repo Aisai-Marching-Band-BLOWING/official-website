@@ -1,13 +1,6 @@
 ---
 import LinkButton from "@/components/LinkButton.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const quickLinks = [
-  { href: "/news/", label: "お知らせ" },
-  { href: "/about/", label: "概要" },
-  { href: "/join/", label: "メンバー募集" },
-  { href: "/contact/", label: "お問い合わせ" },
-];
 ---
 
 <BaseLayout
@@ -24,18 +17,6 @@ const quickLinks = [
       </p>
 
       <LinkButton href="/">トップページへ戻る</LinkButton>
-
-      <nav class="quick-links" aria-label="主要ページへのリンク">
-        <ul>
-          {
-            quickLinks.map(({ href, label }) => (
-              <li>
-                <a href={href}>{label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
     </div>
   </section>
 </BaseLayout>
@@ -49,17 +30,5 @@ const quickLinks = [
 
   h2 {
     color: var(--color-brand);
-  }
-
-  .quick-links {
-    margin-top: 2.5rem;
-  }
-
-  .quick-links ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem 1.5rem;
   }
 </style>
