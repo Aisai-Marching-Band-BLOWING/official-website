@@ -96,11 +96,13 @@ async function waitForSectionVisibleBelowHeader(page: Page, sectionId: string) {
     .toMatchObject({ ok: true });
 }
 
+const EVENT_PAGE_PATH = "/event/2026-ama-ensemble-contest/";
+
 test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility", () => {
   test("has no horizontal overflow at initial load and after scrolling", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
     await assertNoHorizontalOverflow(page);
 
     await page.evaluate(() => {
@@ -118,7 +120,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("exposes proper semantic landmarks and sequential heading hierarchy", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const main = page.locator("main");
     await expect(main).toHaveCount(1);
@@ -170,7 +172,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("skip link becomes visible on keyboard focus and moves focus to #main-content", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const skipLink = page.getByRole("link", { name: "本文へスキップ" });
     await expect(skipLink).toHaveCount(1);
@@ -202,7 +204,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("sticky header (desktop inline & mobile hamburger) and in-page anchor links work cleanly", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const header = page.locator("header");
     const menuButton = page.locator("[data-ens-menu-button]");
@@ -262,7 +264,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("hero CTA links include application form and #entry anchor jump", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const applyCta = page.getByRole("link", {
       name: /参加申込フォームへ/,
@@ -285,7 +287,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("header nav links and primary/hero buttons meet touch target minimum heights", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const isDesktop = (page.viewportSize()?.width ?? 1280) >= 896;
     const isCoarsePointer = await page.evaluate(
@@ -350,7 +352,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("external links enforce target=_blank and rel=noopener noreferrer", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const mapLink = page.getByRole("link", {
       name: "Googleマップで会場を見る（外部サイト）",
@@ -392,7 +394,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
   test("footer links navigate to BLOWING top page and privacy policy", async ({
     page,
   }) => {
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
 
     const footerNav = page.getByRole("navigation", { name: "関連リンク" });
     await footerNav
@@ -402,7 +404,7 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     expect(new URL(page.url()).pathname).toBe("/");
     await expect(page).toHaveTitle(/Aisai Marching Band BLOWING/);
 
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
     await page
       .getByRole("navigation", { name: "関連リンク" })
       .getByRole("link", { name: "プライバシーポリシー" })
@@ -412,12 +414,12 @@ test.describe("2026アマ・アンサンブルコンテスト UX & Accessibility
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
-  test("renders /ensemble/ with no console errors or uncaught page errors", async ({
+  test("renders event page with no console errors or uncaught page errors", async ({
     page,
   }) => {
     const { pageErrors, consoleErrors } = attachRuntimeErrorCollectors(page);
 
-    await page.goto("/ensemble/");
+    await page.goto(EVENT_PAGE_PATH);
     await page.locator("footer").scrollIntoViewIfNeeded();
 
     expect(pageErrors).toEqual([]);

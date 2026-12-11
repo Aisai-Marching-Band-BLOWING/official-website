@@ -28,6 +28,7 @@ export interface EnsembleDocument {
 }
 
 export const ENSEMBLE_EVENT = {
+  path: "/event/2026-ama-ensemble-contest/",
   title: "2026アマ・アンサンブルコンテスト",
   subtitle: "AMA ENSEMBLE CONTEST 2026",
   metaDescription:
@@ -136,12 +137,12 @@ export const ENSEMBLE_DOCUMENTS: readonly EnsembleDocument[] = [
     id: "doc-guidelines",
     title: "2026アマ・アンサンブルコンテスト 開催要項",
     subtitle: "大会趣旨・参加資格・演奏規定・審査・参加費等の全文",
-    fileId: "TODO_REPLACE_WITH_GUIDELINES_PDF_FILE_ID",
+    fileId: "1DXftjPFhr7pQjufODx1OoS4qKZucneZP",
   },
   {
     id: "doc-application-guide",
     title: "【別添】参加申込のご案内",
     subtitle: "申込手順・事前準備項目・当日の支払い・連絡窓口のご案内",
-    fileId: "TODO_REPLACE_WITH_APPLICATION_GUIDE_PDF_FILE_ID",
+    fileId: "1-jawQLve-XRLnGZCII_DIxYxFKH0mpcN",
   },
 ];

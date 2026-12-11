@@ -54,8 +54,14 @@ const EXPECTED_PREPARE_ITEMS = [
 ] as const;
 
 const EXPECTED_DOCUMENTS = [
-  "2026アマ・アンサンブルコンテスト 開催要項",
-  "【別添】参加申込のご案内",
+  {
+    title: "2026アマ・アンサンブルコンテスト 開催要項",
+    fileId: "1DXftjPFhr7pQjufODx1OoS4qKZucneZP",
+  },
+  {
+    title: "【別添】参加申込のご案内",
+    fileId: "1-jawQLve-XRLnGZCII_DIxYxFKH0mpcN",
+  },
 ] as const;
 
 const FORBIDDEN_INSURANCE_DETAILS = [
@@ -75,7 +81,7 @@ const APPLICATION_FORM_URL =
 
 test.describe("2026アマ・アンサンブルコンテスト 特設ページ コンテンツ・ポリシー検証", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/ensemble/");
+    await page.goto("/event/2026-ama-ensemble-contest/");
   });
 
   test("ページメタデータ・見出し・BLOWING本体CSSからの分離を確認する", async ({ page }) => {
@@ -290,7 +296,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     await expect(prepareCard.getByText(/生年月日/)).toBeVisible();
   });
 
-  test("開催要項・参加申込のご案内PDFセクションが展開表示され準備中ステータスを示す", async ({
+  test("開催要項・参加申込のご案内PDFセクションが展開表示されGoogleドライブのPDFビューワーと外部リンクを表示する", async ({
     page,
   }) => {
     const documentsSection = page.locator("#documents");
@@ -304,22 +310,39 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     const docArticles = documentsSection.getByRole("article");
     await expect(docArticles).toHaveCount(EXPECTED_DOCUMENTS.length);
 
-    for (const docTitle of EXPECTED_DOCUMENTS) {
+    for (const doc of EXPECTED_DOCUMENTS) {
       const article = docArticles.filter({
-        has: page.getByRole("heading", { level: 3, name: docTitle, exact: true }),
+        has: page.getByRole("heading", { level: 3, name: doc.title, exact: true }),
       });
       await expect(article).toBeVisible();
       await expect(
-        article.getByRole("heading", { level: 3, name: docTitle, exact: true }),
+        article.getByRole("heading", { level: 3, name: doc.title, exact: true }),
       ).toBeVisible();
 
-      const status = article.getByRole("status");
-      await expect(status).toBeVisible();
-      await expect(status).toContainText("公開用PDFを準備中です");
-    }
+      // プレースホルダーは非表示
+      await expect(article.getByText("公開用PDFを準備中です")).toHaveCount(0);
 
-    // TODO_ プレースホルダー運用中は埋め込みiframeを表示しないこと
-    await expect(documentsSection.locator("iframe")).toHaveCount(0);
+      // 埋め込みiframe
+      const iframe = article.locator("iframe");
+      await expect(iframe).toHaveCount(1);
+      await expect(iframe).toHaveAttribute(
+        "src",
+        `https://drive.google.com/file/d/${doc.fileId}/preview`,
+      );
+      await expect(iframe).toHaveAttribute("title", new RegExp(doc.title));
+      await expect(iframe).toHaveAttribute("loading", "lazy");
+
+      // 新しいタブで開くリンク
+      const openLink = article.getByRole("link", { name: /新しいタブで開く/ });
+      await expect(openLink).toBeVisible();
+      await expect(openLink).toHaveAttribute(
+        "href",
+        `https://drive.google.com/file/d/${doc.fileId}/view`,
+      );
+      await expect(openLink).toHaveAttribute("target", "_blank");
+      const rel = (await openLink.getAttribute("rel")) ?? "";
+      expect(rel.split(/\s+/)).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
+    }
   });
 
   test("傷害保険・個人情報の取扱い・安全管理ポリシーとプライバシーポリシーリンクを確認する", async ({

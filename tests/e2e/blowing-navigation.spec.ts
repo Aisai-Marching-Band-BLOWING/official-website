@@ -29,8 +29,11 @@ function attachRuntimeErrorCollectors(page: Page) {
   return { pageErrors, consoleErrors };
 }
 
+const EVENT_PAGE_PATH = "/event/2026-ama-ensemble-contest/";
+const EVENT_PAGE_URL_REGEX = /\/event\/2026-ama-ensemble-contest\/?$/;
+
 test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
-  test("displays the ensemble contest banner near the top of / without overflow and navigates to /ensemble/", async ({
+  test("displays the ensemble contest banner near the top of / without overflow and navigates to the event page", async ({
     page,
   }) => {
     await page.goto("/");
@@ -64,7 +67,7 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
 
     const bannerLink = firstMainSection.locator("a.ensemble-banner");
     await expect(bannerLink).toBeVisible();
-    await expect(bannerLink).toHaveAttribute("href", "/ensemble/");
+    await expect(bannerLink).toHaveAttribute("href", EVENT_PAGE_PATH);
     await expect(bannerLink).toContainText("特設ページ公開中");
     await expect(bannerLink).toContainText("2026アマ・アンサンブルコンテスト");
     await expect(bannerLink).toContainText("2027年2月23日（火・祝）");
@@ -82,13 +85,13 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
     expect(bannerBox!.y).toBeLessThan(800);
 
     await bannerLink.click();
-    await expect(page).toHaveURL(/\/ensemble\/$/);
+    await expect(page).toHaveURL(EVENT_PAGE_URL_REGEX);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "2026アマ・アンサンブルコンテスト",
     );
   });
 
-  test("navigates to /ensemble/ via BLOWING global navigation menu on desktop and mobile", async ({
+  test("navigates to the event page via BLOWING global navigation menu on desktop and mobile", async ({
     page,
   }) => {
     await page.goto("/");
@@ -103,7 +106,7 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
     if (isDesktop) {
       await expect(hamburger).toBeHidden();
       await expect(menuEnsembleLink).toBeVisible();
-      await expect(menuEnsembleLink).toHaveAttribute("href", "/ensemble/");
+      await expect(menuEnsembleLink).toHaveAttribute("href", EVENT_PAGE_PATH);
       await menuEnsembleLink.click();
     } else {
       await expect(hamburger).toBeVisible();
@@ -115,21 +118,26 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
       await expect(hamburger).toHaveAttribute("aria-expanded", "true");
       await expect(hamburger).toHaveAttribute("aria-label", "メニューを閉じる");
       await expect(menuEnsembleLink).toBeVisible();
-      await expect(menuEnsembleLink).toHaveAttribute("href", "/ensemble/");
+      await expect(menuEnsembleLink).toHaveAttribute("href", EVENT_PAGE_PATH);
 
       await menuEnsembleLink.click();
     }
 
-    await expect(page).toHaveURL(/\/ensemble\/$/);
+    await expect(page).toHaveURL(EVENT_PAGE_URL_REGEX);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "2026アマ・アンサンブルコンテスト",
     );
   });
 
-  test("renders / with no console errors or uncaught page errors", async ({
+  test("serves /event/2026-ama-ensemble-contest without trailing slash and renders / with no errors", async ({
     page,
   }) => {
     const { pageErrors, consoleErrors } = attachRuntimeErrorCollectors(page);
+
+    await page.goto("/event/2026-ama-ensemble-contest");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "2026アマ・アンサンブルコンテスト",
+    );
 
     await page.goto("/");
     await expect(page.locator("a.ensemble-banner")).toBeVisible();
