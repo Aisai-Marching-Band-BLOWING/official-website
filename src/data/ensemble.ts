@@ -30,7 +30,7 @@ export interface EnsembleDocument {
 export const ENSEMBLE_EVENT = {
   path: "/event/2026-ama-ensemble-contest/",
   title: "2026アマ・アンサンブルコンテスト",
-  subtitle: "AMA ENSEMBLE CONTEST 2026",
+  subtitle: "2026 AMA ENSEMBLE CONTEST",
   metaDescription:
     "2027年2月23日（火・祝）開催「2026アマ・アンサンブルコンテスト」（主催：愛西マーチングバンド BLOWING Jr.）の特設ページです。開催要項、演奏規定、共有打楽器、参加申込方法をご案内しています。",
   date: "2027年2月23日（火・祝）",
