@@ -1,0 +1,65 @@
+---
+import LinkButton from "@/components/LinkButton.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const quickLinks = [
+  { href: "/news/", label: "お知らせ" },
+  { href: "/about/", label: "概要" },
+  { href: "/join/", label: "メンバー募集" },
+  { href: "/contact/", label: "お問い合わせ" },
+];
+---
+
+<BaseLayout
+  pageTitle="ページが見つかりません"
+  description="お探しのページは見つかりませんでした。Aisai Marching Band BLOWING公式Webサイトのトップページまたは各ページをご利用ください。"
+  noindex={true}
+>
+  <section class="not-found">
+    <div class="not-found-inner">
+      <h2>404 Not Found</h2>
+      <p>
+        申し訳ありませんが、アクセスしようとしたページは見つかりませんでした。<br />
+        URLが変更・削除されたか、入力に誤りがある可能性があります。
+      </p>
+
+      <LinkButton href="/">トップページへ戻る</LinkButton>
+
+      <nav class="quick-links" aria-label="主要ページへのリンク">
+        <ul>
+          {
+            quickLinks.map(({ href, label }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-inner {
+    max-width: 40rem;
+    margin: auto;
+    text-align: center;
+  }
+
+  h2 {
+    color: var(--color-brand);
+  }
+
+  .quick-links {
+    margin-top: 2.5rem;
+  }
+
+  .quick-links ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+  }
+</style>
