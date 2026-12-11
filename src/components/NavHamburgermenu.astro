@@ -1,5 +1,6 @@
 ---
 import NavLink from "./NavLink.astro";
+import NavEnsembleCta from "./NavEnsembleCta.astro";
 ---
 
 <button
@@ -20,10 +21,10 @@ import NavLink from "./NavLink.astro";
 </button>
 
 <div class="menu" id="menu">
+  <NavEnsembleCta />
   <ul class="menu-list">
     <li class="menu-list-item"><NavLink href="/">ホーム</NavLink></li>
     <li class="menu-list-item"><NavLink href="/news/">お知らせ</NavLink></li>
-    <li class="menu-list-item"><NavLink href="/event/2026-ama-ensemble-contest/">アンサンブルコンテスト</NavLink></li>
     <li class="menu-list-item"><NavLink href="/about/">概要</NavLink></li>
     <li class="menu-list-item"><NavLink href="/join/">メンバー募集</NavLink></li>
     <li class="menu-list-item"><NavLink href="/contact/">お問い合わせ</NavLink></li>

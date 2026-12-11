@@ -99,16 +99,27 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
     const viewport = page.viewportSize();
     const isDesktop = (viewport?.width ?? 1280) >= 960;
     const hamburger = page.locator("#hamburger");
-    const menuEnsembleLink = page
+    const menuEnsembleLink = page.locator("#menu a.nav-ensemble-cta");
+
+    const roleLinks = page
       .locator("#menu")
-      .getByRole("link", { name: "アンサンブルコンテスト", exact: true });
+      .getByRole("link", { name: /アンサンブルコンテスト/ });
+    await expect(
+      page.locator(`#menu ul.menu-list a[href='${EVENT_PAGE_PATH}']`),
+    ).toHaveCount(0);
+    await expect(menuEnsembleLink).toHaveCount(1);
+    await expect(menuEnsembleLink).toHaveAttribute("href", EVENT_PAGE_PATH);
+    await expect(menuEnsembleLink).toContainText("特設ページ");
+    await expect(menuEnsembleLink).toContainText("アンサンブルコンテスト");
+    await expect(menuEnsembleLink).toContainText("2027年2月23日（火・祝）開催");
 
     if (isDesktop) {
       await expect(hamburger).toBeHidden();
       await expect(menuEnsembleLink).toBeVisible();
-      await expect(menuEnsembleLink).toHaveAttribute("href", EVENT_PAGE_PATH);
+      await expect(roleLinks).toHaveCount(1);
       await menuEnsembleLink.click();
     } else {
+      await expect(roleLinks).toHaveCount(0);
       await expect(hamburger).toBeVisible();
       await expect(hamburger).toHaveAttribute("aria-label", "メニューを開く");
       await expect(hamburger).toHaveAttribute("aria-expanded", "false");
@@ -118,8 +129,15 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
       await expect(hamburger).toHaveAttribute("aria-expanded", "true");
       await expect(hamburger).toHaveAttribute("aria-label", "メニューを閉じる");
       await expect(menuEnsembleLink).toBeVisible();
-      await expect(menuEnsembleLink).toHaveAttribute("href", EVENT_PAGE_PATH);
+      await expect(roleLinks).toHaveCount(1);
 
+      await page.keyboard.press("Escape");
+      await expect(hamburger).toHaveAttribute("aria-expanded", "false");
+      await expect(menuEnsembleLink).toBeHidden();
+      await expect(hamburger).toBeFocused();
+
+      await hamburger.click();
+      await expect(menuEnsembleLink).toBeVisible();
       await menuEnsembleLink.click();
     }
 
@@ -128,6 +146,108 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
       "2026アマ・アンサンブルコンテスト",
     );
   });
+
+  for (const path of ["/about/", "/news/"]) {
+    test(`shows a prominent, accessible sidebar CTA on ${path} and navigates to the event page`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+
+      const viewport = page.viewportSize();
+      const isDesktop = (viewport?.width ?? 1280) >= 960;
+      const cta = page.locator("#menu a.nav-ensemble-cta");
+      const menuList = page.locator("#menu ul.menu-list");
+
+      await expect(page.locator("a.ensemble-banner")).toHaveCount(0);
+
+      if (!isDesktop) {
+        await page.locator("#hamburger").click();
+      }
+      await expect(cta).toBeVisible();
+
+      // Placement: DOM order and geometry
+      const precedes = await cta.evaluate((el) => {
+        const list = document.querySelector("#menu ul.menu-list")!;
+        return Boolean(
+          el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING,
+        );
+      });
+      expect(precedes).toBe(true);
+      const [ctaBox, listBox] = await Promise.all([
+        cta.boundingBox(),
+        menuList.boundingBox(),
+      ]);
+      expect(ctaBox).not.toBeNull();
+      expect(listBox).not.toBeNull();
+      expect(ctaBox!.y).toBeLessThan(listBox!.y);
+      expect(ctaBox!.height).toBeGreaterThanOrEqual(44);
+
+      // Prominence styles & horizontal margin check
+      const styles = await cta.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return {
+          backgroundImage: s.backgroundImage,
+          borderTopColor: s.borderTopColor,
+          borderBottomColor: s.borderBottomColor,
+          borderLeftColor: s.borderLeftColor,
+          borderTopWidth: s.borderTopWidth,
+          borderRightWidth: s.borderRightWidth,
+          borderBottomWidth: s.borderBottomWidth,
+          borderLeftWidth: s.borderLeftWidth,
+          marginLeft: parseFloat(s.marginLeft),
+          marginRight: parseFloat(s.marginRight),
+        };
+      });
+      expect(styles.backgroundImage).toContain("linear-gradient");
+      expect(styles.borderTopColor).toBe("rgb(212, 161, 62)");
+      expect(styles.borderBottomColor).toBe("rgb(212, 161, 62)");
+
+      if (isDesktop) {
+        expect(styles.marginLeft).toBe(0);
+        expect(styles.marginRight).toBe(0);
+        expect(styles.borderTopWidth).toBe("3px");
+        expect(styles.borderBottomWidth).toBe("3px");
+        expect(styles.borderLeftWidth).toBe("0px");
+        expect(styles.borderRightWidth).toBe("0px");
+      } else {
+        expect(styles.borderLeftColor).toBe("rgb(212, 161, 62)");
+        expect(styles.borderTopWidth).toBe("2px");
+        expect(styles.borderRightWidth).toBe("2px");
+        expect(styles.borderBottomWidth).toBe("2px");
+        expect(styles.borderLeftWidth).toBe("2px");
+      }
+
+      // Overflow
+      const overflow = await page.evaluate(() => {
+        const menu = document.querySelector("#menu")!;
+        return {
+          menuScroll: menu.scrollWidth,
+          menuClient: menu.clientWidth,
+          docScroll: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        };
+      });
+      expect(overflow.menuScroll).toBeLessThanOrEqual(overflow.menuClient);
+      expect(overflow.docScroll).toBeLessThanOrEqual(overflow.innerWidth);
+
+      // Keyboard focus indicator
+      await page.keyboard.press("Tab");
+      await cta.focus();
+      await expect(cta).toBeFocused();
+      const outline = await cta.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
+      });
+      expect(outline.style).not.toBe("none");
+      expect(outline.width).toBeGreaterThan(0);
+
+      await cta.click();
+      await expect(page).toHaveURL(EVENT_PAGE_URL_REGEX);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        "2026アマ・アンサンブルコンテスト",
+      );
+    });
+  }
 
   test("serves /event/2026-ama-ensemble-contest without trailing slash and renders / with no errors", async ({
     page,
