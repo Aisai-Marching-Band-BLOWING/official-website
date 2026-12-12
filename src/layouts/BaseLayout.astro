@@ -23,6 +23,7 @@ const isTopPage = Astro.url.pathname === "/";
       noindex={noindex}
     />
     <link rel="preload" as="image" href={heroImage.src} fetchpriority="high" type="image/webp" />
+    <slot name="head" />
   </head>
   <body>
     <Nav class="nav" />

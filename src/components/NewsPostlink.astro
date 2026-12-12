@@ -1,8 +1,8 @@
 ---
-const { href, pubDate, title } = Astro.props;
+const { href, pubDate, title, year } = Astro.props;
 ---
 
-<article class="post">
+<article class="post" data-year={year}>
   <a href={href} class="post-link">
     <span class="post-link-date">{pubDate}</span>
     <h3 class="post-link-title">{title}</h3>
@@ -12,6 +12,10 @@ const { href, pubDate, title } = Astro.props;
 <style>
   .post {
     position: relative;
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   .post-link {
