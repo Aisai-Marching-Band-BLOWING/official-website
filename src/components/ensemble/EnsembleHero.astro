@@ -1,0 +1,236 @@
+---
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+---
+
+<section id="top" class="hero">
+  <div class="hero-inner ens-container">
+    <p class="hero-eyebrow">{ENSEMBLE_EVENT.subtitle}</p>
+    <h1 class="hero-title">{ENSEMBLE_EVENT.title}</h1>
+    <p class="hero-lead">
+      海部地区および近隣地域の小学生・中学生が、少人数で音楽をつくる楽しさと<br class="break-wide" />
+      仲間と響き合う喜びを体験する、自主参加型のアンサンブルコンテストです。
+    </p>
+
+    <dl class="hero-facts">
+      <div class="fact-item">
+        <dt>開催日時</dt>
+        <dd>
+          <strong>{ENSEMBLE_EVENT.date}</strong>
+          <span>{ENSEMBLE_EVENT.time}（{ENSEMBLE_EVENT.receptionTime}）</span>
+        </dd>
+      </div>
+      <div class="fact-item">
+        <dt>会場</dt>
+        <dd>
+          <strong>{ENSEMBLE_EVENT.venueName}</strong>
+          <span>{ENSEMBLE_EVENT.venueAccess}</span>
+        </dd>
+      </div>
+      <div class="fact-item">
+        <dt>主催</dt>
+        <dd>
+          <strong>{ENSEMBLE_EVENT.organizer}</strong>
+          <span>協力：{ENSEMBLE_EVENT.committee}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="hero-status">
+      <div class="status-meta">
+        <span class="status-badge">参加申込 受付中</span>
+        <p class="status-period">
+          申込期間：<strong>{ENSEMBLE_EVENT.applicationPeriod}</strong>
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a
+          href={ENSEMBLE_EVENT.applicationFormUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-cta hero-cta--primary"
+        >
+          参加申込フォームへ
+        </a>
+        <a href="#entry" class="hero-cta hero-cta--ghost">申込方法・事前準備を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(circle at 85% 18%, rgb(212 161 62 / 0.22), transparent 44%),
+      radial-gradient(circle at 12% 85%, rgb(43 74 128 / 0.45), transparent 50%),
+      linear-gradient(155deg, var(--ens-navy-950) 0%, var(--ens-navy-900) 58%, var(--ens-navy-800) 100%);
+    color: #ffffff;
+    padding-block: clamp(2.75rem, 7vw, 5rem);
+    border-block-end: 4px solid var(--ens-gold-500);
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--ens-gold-200);
+  }
+
+  .hero-eyebrow::before {
+    content: "";
+    inline-size: 2rem;
+    block-size: 2px;
+    background-color: var(--ens-gold-400);
+  }
+
+  .hero-title {
+    font-family: var(--ens-font-serif);
+    font-size: clamp(1.85rem, 6vw, 3.1rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-lead {
+    font-size: clamp(0.95rem, 2.2vw, 1.075rem);
+    color: #e4ecf8;
+    max-inline-size: 46rem;
+  }
+
+  .break-wide {
+    display: none;
+  }
+
+  .hero-facts {
+    display: grid;
+    gap: 0.85rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .fact-item {
+    background-color: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(241 223 186 / 0.28);
+    border-radius: var(--ens-radius-md);
+    padding: 1rem 1.2rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .fact-item dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ens-gold-200);
+  }
+
+  .fact-item dd {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.92rem;
+    color: #f4f7fc;
+  }
+
+  .fact-item dd strong {
+    font-size: 1.05rem;
+    color: #ffffff;
+  }
+
+  .hero-status {
+    background-color: rgb(15 27 51 / 0.6);
+    border: 1px solid rgb(212 161 62 / 0.55);
+    border-radius: var(--ens-radius-md);
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .status-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    background-color: var(--ens-gold-400);
+    color: var(--ens-navy-950);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .status-period {
+    font-size: 0.95rem;
+    color: #f4f7fc;
+  }
+
+  .status-period strong {
+    color: var(--ens-gold-200);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 48px;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--ens-radius-sm);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .hero-cta--primary {
+    background-color: var(--ens-gold-400);
+    color: var(--ens-navy-950);
+  }
+
+  .hero-cta--primary:hover {
+    background-color: var(--ens-gold-200);
+    color: var(--ens-navy-950);
+  }
+
+  .hero-cta--ghost {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.55);
+    color: #ffffff;
+  }
+
+  .hero-cta--ghost:hover {
+    background-color: rgb(255 255 255 / 0.12);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  @media (width >= 48rem) {
+    .break-wide {
+      display: inline;
+    }
+
+    .hero-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

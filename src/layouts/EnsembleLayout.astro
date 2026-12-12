@@ -1,0 +1,70 @@
+---
+import favicon from "@/assets/apple-touch-icon-180x180.png";
+import EnsembleFooter from "@/components/ensemble/EnsembleFooter.astro";
+import EnsembleHeader from "@/components/ensemble/EnsembleHeader.astro";
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+import "@/styles/ensemble.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${ENSEMBLE_EVENT.title} | ${ENSEMBLE_EVENT.organizer}`,
+  description = ENSEMBLE_EVENT.metaDescription,
+} = Astro.props;
+
+const faviconUrl = `${Astro.url.origin}${favicon.src}`;
+---
+
+<!doctype html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#162849" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- OGP -->
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:image" content={faviconUrl} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Icons -->
+    <link rel="icon" href={faviconUrl} />
+    <link rel="apple-touch-icon" href={faviconUrl} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JN0GVNJ4FB"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-JN0GVNJ4FB");
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="ens-skip-link visually-hidden">本文へスキップ</a>
+    <EnsembleHeader />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <EnsembleFooter />
+  </body>
+</html>

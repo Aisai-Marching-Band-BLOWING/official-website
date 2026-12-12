@@ -1,0 +1,87 @@
+---
+import { ENSEMBLE_JUDGES } from "@/data/ensemble";
+---
+
+<section id="judges" class="ens-section">
+  <div class="ens-container">
+    <div class="ens-section-header">
+      <p class="ens-section-eyebrow">Judging &amp; Awards</p>
+      <h2 class="ens-section-title">審査と表彰・審査員</h2>
+    </div>
+
+    <div class="judges-stack">
+      <div class="ens-card">
+        <h3 class="ens-card-title">審査方法と表彰</h3>
+        <ul class="ens-list">
+          <li>
+            審査員3名による10段階評価を基本とし、演奏技術、アンサンブルとしてのまとまり、音楽表現等を総合的に評価します。
+          </li>
+          <li>
+            すべての参加グループに講評用紙を配付し、<strong>「優秀」「優良」「佳良」</strong>の区分で評価・表彰します。
+          </li>
+          <li>賞状は実行委員会名で授与します。</li>
+          <li>上位大会への選考を目的とするものではありません。</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">審査員（予定）</h3>
+        <ul class="judge-grid" role="list">
+          {
+            ENSEMBLE_JUDGES.map((judge) => (
+              <li class="ens-card judge-card">
+                <p class="judge-affiliation">{judge.affiliation}</p>
+                <p class="judge-name">{judge.name}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .judges-stack {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .sub-heading {
+    font-family: var(--ens-font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ens-navy-900);
+    margin-block-end: 0.9rem;
+  }
+
+  .judge-grid {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .judge-card {
+    border-block-start: 3px solid var(--ens-gold-500);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .judge-affiliation {
+    font-size: 0.875rem;
+    color: var(--ens-fg-muted);
+  }
+
+  .judge-name {
+    font-family: var(--ens-font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ens-navy-900);
+  }
+
+  @media (width >= 48rem) {
+    .judge-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

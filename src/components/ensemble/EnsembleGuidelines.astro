@@ -1,0 +1,110 @@
+---
+import { ENSEMBLE_EVENT, ENSEMBLE_RULES, ENSEMBLE_SHARED_PERCUSSION } from "@/data/ensemble";
+---
+
+<section id="guidelines" class="ens-section ens-section--alt">
+  <div class="ens-container">
+    <div class="ens-section-header">
+      <p class="ens-section-eyebrow">Guidelines &amp; Fees</p>
+      <h2 class="ens-section-title">演奏規定・参加費・共有打楽器</h2>
+    </div>
+
+    <div class="guidelines-layout">
+      <div class="ens-card">
+        <h3 class="ens-card-title">編成と演奏規定</h3>
+        <ul class="ens-list">
+          {ENSEMBLE_RULES.map((rule) => <li>{rule}</li>)}
+        </ul>
+      </div>
+
+      <div class="fee-and-percussion">
+        <div class="ens-card">
+          <h3 class="ens-card-title">参加費</h3>
+          <p class="price-callout">{ENSEMBLE_EVENT.feePerPerson}</p>
+          <ul class="ens-list">
+            <li>当日の受付にてお支払いください。</li>
+            <li>欠席者が出た場合も、申請した人数分をお支払いいただきます。</li>
+            <li>
+              参加費は会場使用料、審査員謝礼、消耗品その他の運営経費に充当します。
+            </li>
+          </ul>
+        </div>
+
+        <div class="ens-card">
+          <h3 class="ens-card-title">共有打楽器の貸出し</h3>
+          <p class="price-callout">借用料：{ENSEMBLE_EVENT.percussionFee}</p>
+          <p class="percussion-desc">
+            以下の共有打楽器はBLOWINGが用意します。利用する場合は、当日受付にて参加費とあわせて借用料をお支払いください。
+          </p>
+
+          <ul class="instrument-grid" role="list" aria-label="借用可能な共有打楽器一覧">
+            {
+              ENSEMBLE_SHARED_PERCUSSION.map((instrument) => (
+                <li class="instrument-chip">{instrument}</li>
+              ))
+            }
+          </ul>
+
+          <p class="ens-note">
+            ※一覧にない楽器の借用を希望する場合は、本ページの<a href="#contact">お問い合わせ窓口</a
+            >または申込フォームの問い合わせ欄から、楽器の種類・数量をご相談ください。貸出しの可否は調整のうえお知らせします。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guidelines-layout {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .fee-and-percussion {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .price-callout {
+    display: inline-block;
+    background-color: var(--ens-navy-50);
+    border-inline-start: 4px solid var(--ens-gold-500);
+    padding: 0.55rem 0.9rem;
+    border-radius: 0 var(--ens-radius-sm) var(--ens-radius-sm) 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ens-navy-900);
+    margin-block-end: 0.9rem;
+  }
+
+  .percussion-desc {
+    margin-block-end: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .instrument-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.6rem;
+  }
+
+  .instrument-chip {
+    background-color: var(--ens-paper);
+    border: 1px solid var(--ens-border-strong);
+    border-radius: var(--ens-radius-sm);
+    padding: 0.6rem 0.8rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--ens-navy-900);
+  }
+
+  @media (width >= 52rem) {
+    .fee-and-percussion {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+</style>

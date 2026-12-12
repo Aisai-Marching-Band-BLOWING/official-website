@@ -1,0 +1,127 @@
+---
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+---
+
+<section id="contact" class="ens-section ens-section--tinted">
+  <div class="ens-container">
+    <div class="ens-section-header">
+      <p class="ens-section-eyebrow">Contact</p>
+      <h2 class="ens-section-title">お問い合わせ・変更連絡窓口</h2>
+      <p class="ens-section-lead">
+        大会に関するご質問、一覧にない共有打楽器の相談、申込内容の変更・辞退・欠席連絡は、学校や顧問の先生を通さず、原則として以下の専用お問い合わせフォームより直接ご連絡ください。
+      </p>
+    </div>
+
+    <div class="contact-stack">
+      <div class="ens-card contact-primary">
+        <div class="contact-primary-body">
+          <h3 class="ens-card-title">お問い合わせフォーム（Googleフォーム）</h3>
+          <p>
+            すべてのお問い合わせ・事前相談・変更連絡は、こちらのWebフォームから受け付けています。内容欄の冒頭に「アマ・アンサンブルコンテストについて」とご記入ください。
+          </p>
+          <ul class="ens-list contact-notes">
+            <li>
+              申込後の変更・辞退・当日の欠席や遅刻のご連絡の際は、<strong>受付番号・チーム名・ご連絡内容</strong>をご明記ください。
+            </li>
+            <li>
+              当日の受付時間や緊急時の確認方法は、事前の参加者向け案内でお知らせします。
+            </li>
+          </ul>
+        </div>
+        <div class="form-cta-wrap">
+          <a
+            href={ENSEMBLE_EVENT.contactFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ens-button ens-button--primary"
+          >
+            お問い合わせフォームを開く
+          </a>
+        </div>
+      </div>
+
+      <div class="ens-card contact-fallback">
+        <h3 class="fallback-title">フォームからどうしても送信できない場合</h3>
+        <p class="fallback-desc">
+          通信環境や端末の制限等によりGoogleフォームから送信できない場合に限り、以下の大会専用メールアドレスへご連絡ください（スパム対策のため <code>[at]</code> を <code>@</code> に置き換えて送信してください）。
+        </p>
+        <p class="email-box">
+          <code>{ENSEMBLE_EVENT.contactEmailDisplay}</code>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .contact-primary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border-color: var(--ens-navy-700);
+    border-inline-start: 4px solid var(--ens-gold-500);
+  }
+
+  .contact-primary-body {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .contact-notes {
+    margin-block-start: 0.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .form-cta-wrap {
+    flex-shrink: 0;
+  }
+
+  .contact-fallback {
+    background-color: var(--ens-paper);
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .fallback-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ens-fg-muted);
+  }
+
+  .fallback-desc {
+    font-size: 0.875rem;
+    color: var(--ens-fg-muted);
+  }
+
+  .email-box {
+    justify-self: start;
+    background-color: var(--ens-surface);
+    border: 1px solid var(--ens-border);
+    border-radius: var(--ens-radius-sm);
+    padding: 0.55rem 0.9rem;
+    overflow-x: auto;
+    max-inline-size: 100%;
+  }
+
+  .email-box code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ens-navy-900);
+    word-break: break-all;
+  }
+
+  @media (width >= 52rem) {
+    .contact-primary {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+</style>
