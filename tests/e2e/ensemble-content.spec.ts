@@ -228,11 +228,27 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       judgesSection.getByRole("heading", { level: 2, name: "審査と表彰・審査員" }),
     ).toBeVisible();
 
-    const awardItem = judgesSection.getByRole("listitem").filter({ hasText: "講評用紙を配付" });
+    await expect(
+      judgesSection.getByText(/各2点から10点までの9段階で採点します/),
+    ).toBeVisible();
+
+    const awardItem = judgesSection
+      .getByRole("listitem")
+      .filter({ hasText: "区分で評価・表彰します" });
     await expect(awardItem).toBeVisible();
     await expect(awardItem).toContainText("優秀");
     await expect(awardItem).toContainText("優良");
     await expect(awardItem).toContainText("佳良");
+    await expect(awardItem).toContainText("賞状は実行委員会名で授与します");
+
+    await expect(
+      judgesSection.getByText(/当日の表彰式は行いません。審査結果は、当日18時までに本ホームページへ掲載します/),
+    ).toBeVisible();
+    await expect(
+      judgesSection.getByText(
+        /賞状および講評用紙はPDF形式で、代表保護者の登録メールアドレスへ送付します。代表保護者はチームの各家庭へ共有してください/,
+      ),
+    ).toBeVisible();
 
     await expect(
       judgesSection.getByText("上位大会への選考を目的とするものではありません。"),
