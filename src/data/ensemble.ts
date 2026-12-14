@@ -36,7 +36,7 @@ export const ENSEMBLE_EVENT = {
   date: "2027年2月23日（火・祝）",
   time: "13:30〜16:30（予定）",
   receptionTime: "受付 13:00〜",
-  venueName: "あいさい笑鵬会館（旧佐織公民館）",
+  venueName: "あいさい笑鵬公民館（佐織公民館）",
   venueAccess: "名鉄津島線「藤浪駅」より徒歩約10分",
   venueMapUrl: "https://maps.app.goo.gl/34jm2DuPfFNDGHBz6",
   organizer: "愛西マーチングバンド BLOWING Jr.",

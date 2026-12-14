@@ -134,7 +134,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
     await expect(hero.getByText("2027年2月23日（火・祝）")).toBeVisible();
     await expect(hero.getByText("13:30〜16:30（予定）")).toBeVisible();
     await expect(hero.getByText("受付 13:00〜")).toBeVisible();
-    await expect(hero.getByText("あいさい笑鵬会館（旧佐織公民館）")).toBeVisible();
+    await expect(hero.getByText("あいさい笑鵬公民館（佐織公民館）")).toBeVisible();
     await expect(hero.getByText(/藤浪駅/)).toBeVisible();
     await expect(hero.getByText("愛西マーチングバンド BLOWING Jr.")).toBeVisible();
     await expect(hero.getByText(/2026アマ・アンサンブルコンテスト実行委員会/)).toBeVisible();
