@@ -45,7 +45,7 @@ export const ENSEMBLE_EVENT = {
   applicationFormUrl: "https://forms.gle/8mpR4MTjGrceGADX6",
   feePerPerson: "1人 1,000円（傷害保険料を含む）",
   percussionFee: "利用する1団体につき 1,000円",
-  contactEmailDisplay: "aisai.marchingband+ensemble[at]gmail.com",
+  contactEmailDisplay: "aisai.marchingband+ama.ensemble[at]gmail.com",
   contactFormUrl: "https://forms.gle/5KWd8cXxM4kSm56p9",
 } as const;
 

@@ -418,7 +418,7 @@ test.describe("2026アマ・アンサンブルコンテスト 特設ページ �
       fallbackCard.getByRole("heading", { level: 3, name: /フォームからどうしても送信できない場合/ }),
     ).toBeVisible();
     await expect(
-      fallbackCard.getByText("aisai.marchingband+ensemble[at]gmail.com", { exact: true }),
+      fallbackCard.getByText("aisai.marchingband+ama.ensemble[at]gmail.com", { exact: true }),
     ).toBeVisible();
 
     const [primaryBox, fallbackBox] = await Promise.all([
