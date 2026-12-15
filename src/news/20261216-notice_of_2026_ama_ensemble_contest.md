@@ -1,10 +1,10 @@
 ---
 title: "2026アマ・アンサンブルコンテストを開催します"
-pubDate: 2026-12-15
+pubDate: 2026-12-16
 year: "2026"
 ---
 
-![2026アマ・アンサンブルコンテストのチラシ](@/assets/2026flyer_ama_ensemble-contest.webp)
+![2026アマ・アンサンブルコンテストのチラシ](@/assets/2026flyer_ama_ensemble_contest.webp)
 
 仲間と音を合わせる楽しさを、ステージへ。
 
