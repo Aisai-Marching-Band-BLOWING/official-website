@@ -1,0 +1,157 @@
+---
+import { ENSEMBLE_ENTRY_STEPS, ENSEMBLE_EVENT, ENSEMBLE_PREPARE_ITEMS } from "@/data/ensemble";
+---
+
+<section id="entry" class="ens-section ens-section--tinted">
+  <div class="ens-container">
+    <div class="ens-section-header">
+      <p class="ens-section-eyebrow">How to Apply</p>
+      <h2 class="ens-section-title">参加申込の流れ</h2>
+      <p class="ens-section-lead">
+        チームの代表保護者から直接お申し込みください。代表申込後、出演者それぞれの保護者による同意フォームの回答をもって参加申込完了となります。
+      </p>
+    </div>
+
+    <div class="entry-stack">
+      <div class="ens-card entry-cta-box">
+        <div class="entry-cta-info">
+          <p class="period-label">申込期間</p>
+          <p class="period-value">{ENSEMBLE_EVENT.applicationPeriod}</p>
+          <p class="ens-note">
+            ※代表保護者による申込後、登録されたメールアドレス宛に「保護者同意フォーム」のご案内が届きます。
+          </p>
+        </div>
+        <div class="entry-cta-action">
+          <a
+            href={ENSEMBLE_EVENT.applicationFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ens-button ens-button--primary"
+          >
+            参加申込フォームを開く
+          </a>
+        </div>
+      </div>
+
+      <ol class="steps-list" role="list">
+        {
+          ENSEMBLE_ENTRY_STEPS.map((step) => (
+            <li class="ens-card step-card">
+              <div class="step-badge" aria-hidden="true">
+                STEP {step.number}
+              </div>
+              <div class="step-body">
+                <h3 class="step-title">{step.title}</h3>
+                <p>{step.description}</p>
+                {step.note && <p class="step-note">※{step.note}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="ens-card">
+        <h3 class="ens-card-title">申込前にご準備いただく情報</h3>
+        <p class="prepare-intro">
+          代表申込フォームの入力にあたり、あらかじめ以下の情報をご準備ください。
+        </p>
+        <ul class="ens-list">
+          {ENSEMBLE_PREPARE_ITEMS.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="ens-note">
+          ※出演順、集合・演奏時刻、持ち物等は申込締切後に本ページへ掲載します（掲載予定日は受付完了時にご案内します）。代表保護者は内容をご確認のうえ、各家庭へ共有してください。急な変更等は登録された連絡先にもご案内します。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .entry-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .entry-cta-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-color: var(--ens-gold-400);
+    background-color: var(--ens-surface);
+  }
+
+  .period-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ens-accent-text);
+    letter-spacing: 0.08em;
+  }
+
+  .period-value {
+    font-size: clamp(1.1rem, 3vw, 1.35rem);
+    font-weight: 700;
+    color: var(--ens-navy-900);
+  }
+
+  .steps-list {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .step-card {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--ens-navy-900);
+    color: var(--ens-gold-200);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .step-body {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .step-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ens-navy-900);
+  }
+
+  .step-note {
+    font-size: 0.875rem;
+    color: var(--ens-accent-text);
+    font-weight: 500;
+  }
+
+  .prepare-intro {
+    margin-block-end: 0.75rem;
+  }
+
+  @media (width >= 48rem) {
+    .entry-cta-box {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .entry-cta-action {
+      flex-shrink: 0;
+    }
+
+    .steps-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

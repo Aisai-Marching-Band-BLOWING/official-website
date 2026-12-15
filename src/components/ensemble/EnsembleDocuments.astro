@@ -1,0 +1,31 @@
+---
+import EnsemblePdfViewer from "@/components/ensemble/EnsemblePdfViewer.astro";
+import { ENSEMBLE_DOCUMENTS } from "@/data/ensemble";
+---
+
+<section id="documents" class="ens-section ens-section--alt">
+  <div class="ens-container">
+    <div class="ens-section-header">
+      <p class="ens-section-eyebrow">Documents</p>
+      <h2 class="ens-section-title">開催要項・参加申込のご案内（PDF）</h2>
+      <p class="ens-section-lead">
+        開催要項および別添「参加申込のご案内」の全文をご覧いただけます。保護者同意の前提資料となりますので、お申し込み前にご確認ください。
+      </p>
+    </div>
+
+    <div class="documents-stack">
+      {
+        ENSEMBLE_DOCUMENTS.map((doc) => (
+          <EnsemblePdfViewer fileId={doc.fileId} title={doc.title} subtitle={doc.subtitle} />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .documents-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

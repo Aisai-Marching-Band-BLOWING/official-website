@@ -1,0 +1,105 @@
+---
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+---
+
+<a href={ENSEMBLE_EVENT.path} class="nav-ensemble-cta">
+  <span class="nav-ensemble-cta-badge">特設ページ</span>
+  <span class="nav-ensemble-cta-title">アンサンブル<wbr />コンテスト</span>
+  <span class="nav-ensemble-cta-meta">{ENSEMBLE_EVENT.date}開催</span>
+  <span class="nav-ensemble-cta-arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .nav-ensemble-cta {
+    --cta-navy: #0f1b33;
+    --cta-navy-900: #162849;
+    --cta-navy-800: #1f3763;
+    --cta-gold: #d4a13e;
+    --cta-text: #ffffff;
+    --cta-meta: #f1dfba;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 8px;
+    row-gap: 2px;
+    align-items: center;
+    min-block-size: 44px;
+    background: linear-gradient(
+      135deg,
+      var(--cta-navy) 0%,
+      var(--cta-navy-900) 60%,
+      var(--cta-navy-800) 100%
+    );
+    border: 2px solid var(--cta-gold);
+    border-radius: 6px;
+    color: var(--cta-text);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--cta-navy-800);
+      color: var(--cta-text);
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--cta-gold);
+      outline-offset: -6px;
+    }
+
+    @media (width < 960px) {
+      margin: 1.5rem 1.5rem 0;
+      padding: 14px 16px;
+    }
+
+    @media (960px <= width) {
+      margin: 24px 0 0;
+      padding: 14px;
+      border-inline: 0;
+      border-block: 3px solid var(--cta-gold);
+      border-radius: 0;
+    }
+  }
+
+  .nav-ensemble-cta-badge {
+    grid-column: 1;
+    justify-self: start;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background-color: var(--cta-gold);
+    color: var(--cta-navy);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .nav-ensemble-cta-title {
+    grid-column: 1;
+    color: var(--cta-text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+
+  .nav-ensemble-cta-meta {
+    grid-column: 1;
+    color: var(--cta-meta);
+    font-size: 11.5px;
+  }
+
+  .nav-ensemble-cta-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    color: var(--cta-meta);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-ensemble-cta-arrow {
+      transition: transform 0.2s;
+    }
+
+    .nav-ensemble-cta:hover .nav-ensemble-cta-arrow,
+    .nav-ensemble-cta:focus-visible .nav-ensemble-cta-arrow {
+      transform: translateX(3px);
+    }
+  }
+</style>

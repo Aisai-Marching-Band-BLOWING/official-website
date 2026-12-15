@@ -1,0 +1,89 @@
+---
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+---
+
+<footer class="footer">
+  <div class="footer-inner ens-container">
+    <div class="footer-brand">
+      <p class="footer-title">{ENSEMBLE_EVENT.title}</p>
+      <p class="footer-org">
+        主催：{ENSEMBLE_EVENT.organizer}<br />
+        協力：{ENSEMBLE_EVENT.committee}
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="関連リンク">
+      <ul class="footer-links">
+        <li><a href="/">BLOWING 公式サイトへ戻る</a></li>
+        <li><a href="/privacy/">プライバシーポリシー</a></li>
+        <li><a href="#top">ページの先頭へ</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="ens-container">
+      <small>&copy; 2026 {ENSEMBLE_EVENT.organizer}</small>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--ens-navy-950);
+    color: #d9e2f2;
+    border-block-start: 3px solid var(--ens-gold-500);
+  }
+
+  .footer-inner {
+    padding-block: clamp(2rem, 5vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer-title {
+    font-family: var(--ens-font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-block-end: 0.4rem;
+  }
+
+  .footer-org {
+    font-size: 0.875rem;
+    color: #c6d3e8;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .footer-links a {
+    color: var(--ens-gold-200);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .footer-links a:hover {
+    color: #ffffff;
+  }
+
+  .footer-bottom {
+    border-block-start: 1px solid rgb(255 255 255 / 0.14);
+    padding-block: 1rem;
+    font-size: 0.8rem;
+    color: #aab8d0;
+  }
+
+  @media (width >= 48rem) {
+    .footer-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>
