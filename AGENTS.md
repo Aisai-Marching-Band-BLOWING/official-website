@@ -28,3 +28,4 @@
 
 - Keep the GitHub repository setting `deleteBranchOnMerge` (`Automatically delete head branches`) set to `false`; do not suggest enabling it.
 - When merging a PR, delete the merged remote head branch by default unless the user asks to keep it or there is a reason to retain it (e.g., use `gh pr merge --squash --delete-branch`, or `git push origin --delete <branch>` if the local branch is checked out in a worktree).
+- For PRs that only edit documentation or non-site files (e.g., `AGENTS.md`, `README.md`) and do not affect the built site, include `[skip netlify]` in the PR title (and in the squash/merge commit message if a production rebuild is unnecessary) to skip unnecessary Netlify builds and save build resources.
