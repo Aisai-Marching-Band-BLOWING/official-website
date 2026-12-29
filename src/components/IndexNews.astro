@@ -23,7 +23,7 @@ const filteredPosts = allPosts
     {
       [...filteredPosts].map((post) => (
         <NewsPostlink
-          href={`news/${post.id}`}
+          href={`/news/${post.id}`}
           pubDate={formatDateToYYYYMMDD(post.data.pubDate)}
           title={post.data.title}
         />
@@ -46,7 +46,7 @@ const filteredPosts = allPosts
     margin-top: 1rem;
     display: grid;
     align-items: start;
-    grid-template-columns: repeat(auto-fit, minmax(17em, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(17em, 100%), 1fr));
     gap: 1rem;
     max-height: 50svh;
     overflow: auto;

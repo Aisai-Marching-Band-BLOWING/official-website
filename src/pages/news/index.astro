@@ -17,13 +17,19 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
     (() => {
       const rawYear = new URLSearchParams(window.location.search).get("year")?.trim();
       if (!rawYear) return;
-      document.documentElement.dataset.newsYear = rawYear;
+      document.documentElement.dataset.newsFilter = "active";
       const style = document.createElement("style");
-      style.id = "news-year-filter-style";
+      style.id = "news-filter-style";
       style.textContent = /^\d{4}$/.test(rawYear)
         ? `.post-area > [data-year]:not([data-year="${rawYear}"]) { display: none; }`
         : `.post-area > [data-year] { display: none; }`;
       document.head.appendChild(style);
+      window.setTimeout(() => {
+        if (!document.documentElement.dataset.newsReady) {
+          document.getElementById("news-filter-style")?.remove();
+          delete document.documentElement.dataset.newsFilter;
+        }
+      }, 2000);
     })();
   </script>
 
@@ -36,13 +42,8 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
       {
         years.map((year) => (
           <li>
-            <a
-              href={`/news/?year=${year}`}
-              class="year-chip"
-              data-year={year}
-              aria-label={`${year}年度`}
-            >
-              {year}
+            <a href={`/news/?year=${year}`} class="year-chip" data-year={year}>
+              {year}<span class="visually-hidden">年度</span>
             </a>
           </li>
         ))
@@ -55,7 +56,7 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
       <h2 id="newsListHeading" class="list-heading">すべてのお知らせ</h2>
       <p id="newsListCount" class="list-count">{posts.length}件</p>
     </div>
-    <a id="newsResetLink" href="/news/" class="list-reset" hidden>すべて表示</a>
+    <a id="newsResetLink" href="/news/" class="list-reset" data-filter-reset hidden>すべて表示</a>
   </div>
 
   <div class="post-area">
@@ -74,7 +75,7 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
   <div id="noPostsMessage" class="no-posts" hidden>
     <p>該当するお知らせはありません。</p>
     <p class="no-posts-action">
-      <a href="/news/" class="no-posts-reset">すべてのお知らせを見る</a>
+      <a href="/news/" class="no-posts-reset" data-filter-reset>すべてのお知らせを見る</a>
     </p>
   </div>
 </NewsLayout>
@@ -84,8 +85,20 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
 </script>
 
 <style>
-  :global(:root[data-news-year]:not([data-news-ready])) .list-header {
+  :global(:root[data-news-filter]:not([data-news-ready])) .list-header {
     visibility: hidden;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
   }
 
   .year-nav {
@@ -117,7 +130,7 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
     padding-block: 0.375rem;
     padding-inline: 0.875rem;
     background-color: var(--color-white);
-    border: 1px solid var(--color-gray2);
+    border: 1px solid color-mix(in oklab, var(--color-black) 55%, var(--color-white));
     color: var(--color-black);
     font-variant-numeric: tabular-nums;
     text-decoration: none;
@@ -142,10 +155,14 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
     &:focus-visible {
       outline: 2px solid var(--color-black);
       outline-offset: 2px;
+
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
     }
   }
 
-  :global(:root:not([data-news-year])) .year-chip[aria-current="page"],
+  :global(:root:not([data-news-filter])) .year-chip[aria-current="page"],
   :global(:root[data-news-ready]) .year-chip[aria-current="page"] {
     background-color: var(--color-black);
     border-color: var(--color-black);
@@ -153,15 +170,17 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
     font-weight: 700;
 
     @media (forced-colors: active) {
-      border-color: Highlight;
-      outline: 2px solid Highlight;
+      forced-color-adjust: none;
+      background-color: SelectedItem;
+      border-color: SelectedItem;
+      color: SelectedItemText;
     }
   }
 
   .list-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1rem;
     margin-block-end: 1rem;
@@ -189,10 +208,17 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
   }
 
   .list-reset {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
     font-size: 0.875rem;
     color: var(--color-black);
     text-decoration: underline;
     text-underline-offset: 0.2em;
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+    }
 
     &[hidden] {
       display: none;
@@ -212,7 +238,7 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
   .post-area {
     display: grid;
     align-items: start;
-    grid-template-columns: repeat(auto-fit, minmax(17em, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(17em, 100%), 1fr));
     gap: 1rem;
   }
 
@@ -234,9 +260,21 @@ const years = [...new Set(posts.map((post) => post.data.year))].sort(
   }
 
   .no-posts-reset {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
     color: var(--color-black);
     font-weight: 700;
     text-underline-offset: 0.2em;
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+    }
 
     &:focus-visible {
       outline: 2px solid var(--color-black);

@@ -8,8 +8,14 @@ import Nav from "@/components/Nav.astro";
 import "@/styles/global.css";
 import { getImage } from "astro:assets";
 
+interface Props {
+  pageTitle?: string;
+  metaTitle?: string;
+  description?: string;
+}
+
 const heroImage = await getImage({ src: heroImageSrc });
-const { pageTitle, description } = Astro.props;
+const { pageTitle, metaTitle, description } = Astro.props;
 const siteTitle = "Aisai Marching Band BLOWING";
 const isTopPage = Astro.url.pathname === "/";
 ---
@@ -17,7 +23,7 @@ const isTopPage = Astro.url.pathname === "/";
 <!doctype html>
 <html prefix="og: http://ogp.me/ns#" lang="ja">
   <head>
-    <Meta title={(isTopPage ? "" : `${pageTitle} - `) + siteTitle} description={description} />
+    <Meta title={(isTopPage ? "" : `${metaTitle ?? pageTitle} - `) + siteTitle} description={description} />
     <link rel="preload" as="image" href={heroImage.src} fetchpriority="high" type="image/webp" />
     <slot name="head" />
   </head>

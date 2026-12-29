@@ -3,14 +3,16 @@ import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
   description?: string;
+  metaTitle?: string;
 }
 
 const {
   description = "Aisai Marching Band BLOWINGの最新情報やニュースをお届けします。",
+  metaTitle,
 } = Astro.props;
 ---
 
-<BaseLayout pageTitle="お知らせ" description={description}>
+<BaseLayout pageTitle="お知らせ" metaTitle={metaTitle} description={description}>
   <slot name="head" slot="head" />
   <section class="root">
     <slot />
@@ -19,7 +21,6 @@ const {
 
 <style>
   .root {
-    --shippo-bg-rgb: var(--gray3-rgb);
     background-color: var(--color-gray3);
     background-image: var(--shippo-pattern-img);
     background-size: var(--shippo-pattern-size);
