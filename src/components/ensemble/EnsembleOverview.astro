@@ -1,0 +1,146 @@
+---
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+---
+
+<section id="overview" class="ens-section">
+  <div class="ens-container">
+    <div class="ens-section-header">
+      <p class="ens-section-eyebrow">Overview</p>
+      <h2 class="ens-section-title">開催概要</h2>
+    </div>
+
+    <div class="overview-grid">
+      <div class="ens-card">
+        <h3 class="ens-card-title">趣旨と開催の経緯</h3>
+        <div class="prose">
+          <p>
+            海部地区および近隣地域の小・中学生が、少人数で音楽をつくる楽しさや、仲間と音楽をつくり上げる喜びを感じる機会として開催します。専門家による審査・講評を通して、今後の演奏活動への意欲を高め、音楽的な成長につなげることを目的としています。
+          </p>
+          <p>
+            これまで海部地区小中学校吹奏楽連盟が主催してきたコンテストについて、連盟の解散後も演奏機会を残してほしいという声を受け、{ENSEMBLE_EVENT.organizer}が主催を担います。学校行事・学校部活動の大会ではなく、地域の小中学生が広く参加できる自主参加型の地域活動として実施します。
+          </p>
+        </div>
+      </div>
+
+      <div class="ens-card">
+        <h3 class="ens-card-title">基本情報</h3>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>日時</dt>
+            <dd>
+              {ENSEMBLE_EVENT.date}<br />
+              {ENSEMBLE_EVENT.time} ／ {ENSEMBLE_EVENT.receptionTime}
+              <p class="ens-note">
+                ※各チームの受付・集合・演奏時刻は、申込締切後に本ページでご案内します。
+              </p>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>会場</dt>
+            <dd>
+              {ENSEMBLE_EVENT.venueName}<br />
+              {ENSEMBLE_EVENT.venueAccess}
+              <div class="map-link-wrap">
+                <a
+                  href={ENSEMBLE_EVENT.venueMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-link"
+                >
+                  Googleマップで会場を見る
+                </a>
+              </div>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>主催・運営</dt>
+            <dd>
+              <strong>主催：</strong>{ENSEMBLE_EVENT.organizer}<br />
+              <strong>運営協力：</strong>{ENSEMBLE_EVENT.committee}（地域の吹奏楽部顧問およびBLOWING関係者等の有志）
+              <p class="ens-note">
+                ※会場手配・企画・参加受付等の準備はBLOWING Jr.を中心に行い、窓口は本ページの大会専用窓口に一元化しています。顧問の協力は個人の有志によるものであり、所属校を代表するものではありません。
+              </p>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>参加資格</dt>
+            <dd>
+              海部地区および近隣地域の小学生・中学生を対象とします。小学生のみ、中学生のみのほか、小中学生による混成編成も認め、同一区分で審査します。参加には、出演者それぞれの保護者の同意が必要です。
+              <p class="ens-note">
+                ※学校名は所属情報として取り扱い、学校を代表して参加することを意味しません。
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="ens-card ens-card--highlight">
+        <h3 class="ens-card-title">参加にあたって（自主参加のお願い）</h3>
+        <ul class="ens-list">
+          <li>
+            参加は児童生徒および保護者の意思による<strong>自主参加</strong>とします。
+          </li>
+          <li>
+            学校および吹奏楽部顧問には案内の配付・周知への協力をお願いするものであり、<strong>申込みの取りまとめ・集金・引率等は求めません</strong>。
+          </li>
+          <li>会場への往復・送迎は各家庭で手配してください。</li>
+          <li>
+            学校の楽器・楽譜の借用や校内での練習については、各学校の決まりに従い、必要な許可を得てください。
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .overview-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .prose {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .info-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .info-row {
+    display: grid;
+    gap: 0.25rem;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--ens-border);
+  }
+
+  .info-row:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  .info-row dt {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ens-navy-800);
+  }
+
+  .map-link-wrap {
+    margin-block-start: 0.45rem;
+  }
+
+  .map-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  @media (width >= 44rem) {
+    .info-row {
+      grid-template-columns: 7.5rem 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+  }
+</style>

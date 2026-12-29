@@ -1,0 +1,111 @@
+---
+import { ENSEMBLE_EVENT } from "@/data/ensemble";
+---
+
+<section class="ensemble-banner-section">
+  <a href={ENSEMBLE_EVENT.path} class="ensemble-banner">
+    <div class="banner-body">
+      <p class="banner-eyebrow">特設ページ公開中</p>
+      <h2 class="banner-title">{ENSEMBLE_EVENT.title}</h2>
+      <p class="banner-meta">
+        開催日：{ENSEMBLE_EVENT.date} ／ 会場：{ENSEMBLE_EVENT.venueName}<br />
+        申込期間：{ENSEMBLE_EVENT.applicationPeriod}
+      </p>
+    </div>
+    <span class="banner-cta" aria-hidden="true">特設ページを見る →</span>
+  </a>
+</section>
+
+<style>
+  .ensemble-banner-section {
+    background: linear-gradient(135deg, #0f1b33 0%, #162849 60%, #1f3763 100%);
+    border-block: 4px solid #b88422;
+    color: #ffffff;
+  }
+
+  .ensemble-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .ensemble-banner:hover,
+  .ensemble-banner:focus-visible {
+    text-decoration: none;
+    opacity: 0.94;
+  }
+
+  .ensemble-banner:focus-visible {
+    outline: 3px solid #d4a13e;
+    outline-offset: 6px;
+    border-radius: 0.25rem;
+  }
+
+  .banner-body {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .banner-eyebrow {
+    margin: 0;
+    display: inline-block;
+    justify-self: start;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background-color: #d4a13e;
+    color: #0f1b33;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .banner-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 3.4vw, 1.75rem);
+    line-height: 1.35;
+    color: #ffffff;
+  }
+
+  .banner-meta {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #e4ecf8;
+  }
+
+  .banner-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-block-size: 44px;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.4rem;
+    background-color: #ffffff;
+    color: #162849;
+    font-weight: 700;
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .ensemble-banner:hover .banner-cta,
+  .ensemble-banner:focus-visible .banner-cta {
+    background-color: #f1dfba;
+  }
+
+  @media (640px <= width) {
+    .ensemble-banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .banner-cta {
+      align-self: center;
+      flex-shrink: 0;
+    }
+  }
+</style>

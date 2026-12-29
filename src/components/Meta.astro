@@ -1,6 +1,6 @@
 ---
 import favicon from "@/assets/apple-touch-icon-180x180.png";
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const favicon_url = `${Astro.url.origin}${favicon.src}`;
 ---
 
@@ -8,6 +8,7 @@ const favicon_url = `${Astro.url.origin}${favicon.src}`;
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content="#9f166a" />
 <meta name="generator" content={Astro.generator} />
 

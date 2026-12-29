@@ -12,10 +12,11 @@ interface Props {
   pageTitle?: string;
   metaTitle?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const heroImage = await getImage({ src: heroImageSrc });
-const { pageTitle, metaTitle, description } = Astro.props;
+const { pageTitle, metaTitle, description, noindex = false } = Astro.props;
 const siteTitle = "Aisai Marching Band BLOWING";
 const isTopPage = Astro.url.pathname === "/";
 ---
@@ -23,7 +24,11 @@ const isTopPage = Astro.url.pathname === "/";
 <!doctype html>
 <html prefix="og: http://ogp.me/ns#" lang="ja">
   <head>
-    <Meta title={(isTopPage ? "" : `${metaTitle ?? pageTitle} - `) + siteTitle} description={description} />
+    <Meta
+      title={(isTopPage ? "" : `${metaTitle ?? pageTitle} - `) + siteTitle}
+      description={description}
+      noindex={noindex}
+    />
     <link rel="preload" as="image" href={heroImage.src} fetchpriority="high" type="image/webp" />
     <slot name="head" />
   </head>
