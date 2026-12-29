@@ -1,8 +1,19 @@
 ---
+interface Props {
+  href: string;
+}
+
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+
 const { href } = Astro.props;
-const pathname = Astro.url.pathname;
-const subpath = pathname.match(/[^\/]+/g);
-const isCurrent = href === pathname || href === `/${subpath?.[0]}`;
+const targetUrl = new URL(href, Astro.url);
+const isSameOrigin = targetUrl.origin === Astro.url.origin;
+const normalizedHref = normalizePath(targetUrl.pathname);
+const normalizedPathname = normalizePath(Astro.url.pathname);
+const isCurrent =
+  isSameOrigin &&
+  (normalizedPathname === normalizedHref ||
+    (normalizedHref !== "/" && normalizedPathname.startsWith(`${normalizedHref}/`)));
 ---
 
 <a href={href} aria-current={isCurrent ? "page" : undefined}><slot /></a>
