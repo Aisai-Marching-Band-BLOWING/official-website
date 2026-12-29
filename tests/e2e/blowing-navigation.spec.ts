@@ -266,3 +266,69 @@ test.describe("BLOWING Official Site Navigation to Ensemble Page", () => {
     expect(consoleErrors).toEqual([]);
   });
 });
+
+test.describe("BLOWING Global Navigation Current State", () => {
+  const topLevelCases = [
+    { path: "/", expectedHref: "/" },
+    { path: "/news/", expectedHref: "/news/" },
+    { path: "/news/?year=2026", expectedHref: "/news/" },
+    { path: "/about/", expectedHref: "/about/" },
+  ];
+
+  for (const { path, expectedHref } of topLevelCases) {
+    test(`marks ${expectedHref} as current on ${path}`, async ({ page }) => {
+      await page.goto(path);
+
+      const currentLinks = page.locator('#menu ul.menu-list a[aria-current="page"]');
+      await expect(currentLinks).toHaveCount(1);
+      await expect(currentLinks).toHaveAttribute("href", expectedHref);
+    });
+  }
+
+  test("marks /news/ as current on news descendant pages with or without trailing slash", async ({
+    page,
+  }) => {
+    await page.goto("/news/");
+    await page.locator(".post-area a.post-link").first().click();
+    await expect(page).toHaveURL(/\/news\/[^/?#]+/);
+
+    const articlePath = new URL(page.url()).pathname.replace(/\/+$/, "");
+    const viewport = page.viewportSize();
+    const isDesktop = (viewport?.width ?? 1280) >= 960;
+
+    const currentLinks = page.locator('#menu ul.menu-list a[aria-current="page"]');
+    await expect(currentLinks).toHaveCount(1);
+    await expect(currentLinks).toHaveAttribute("href", "/news/");
+
+    if (!isDesktop) {
+      await page.locator("#hamburger").click();
+    }
+    const newsLink = page.locator('#menu ul.menu-list a[href="/news/"]');
+    await expect(newsLink).toBeVisible();
+    await expect(newsLink).toHaveAttribute("aria-current", "page");
+
+    const styles = await newsLink.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        borderLeftWidth: s.borderLeftWidth,
+        borderLeftColor: s.borderLeftColor,
+      };
+    });
+    expect(styles.borderLeftWidth).toBe("8px");
+    expect(styles.borderLeftColor).toBe("rgb(159, 22, 106)");
+
+    for (const variant of [articlePath, `${articlePath}/`]) {
+      await page.goto(variant);
+      const variantCurrentLinks = page.locator('#menu ul.menu-list a[aria-current="page"]');
+      await expect(variantCurrentLinks).toHaveCount(1);
+      await expect(variantCurrentLinks).toHaveAttribute("href", "/news/");
+    }
+  });
+
+  test("does not mark any nav link as current on 404 page", async ({ page }) => {
+    await page.goto("/non-existent-page-for-nav-check/");
+
+    const currentLinks = page.locator('#menu ul.menu-list a[aria-current="page"]');
+    await expect(currentLinks).toHaveCount(0);
+  });
+});
